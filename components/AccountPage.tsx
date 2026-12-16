@@ -165,7 +165,7 @@ export default function AccountPage({
         </Button>
       ) : (
         <>
-          <Tabs.Root key={initialTab} defaultValue={initialTab}>
+          <Tabs.Root key={initialTab} defaultValue={initialTab} dir={locale === 'ar' ? 'rtl' : 'ltr'}>
             <Tabs.List
               aria-label={d('Account sections')}
               className={embedded ? 'hidden' : 'flex flex-wrap gap-2 border-b border-border pb-4'}

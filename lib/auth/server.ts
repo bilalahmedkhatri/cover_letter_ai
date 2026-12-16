@@ -1,5 +1,5 @@
 import "server-only";
-import { createNeonAuth } from "@neondatabase/auth/next/server";
+import { createNeonAuth } from "@neon/auth/next/server";
 
 let auth: ReturnType<typeof createNeonAuth>;
 export const serverAuthConfigured=()=>Boolean(process.env.NEON_AUTH_BASE_URL && process.env.NEON_AUTH_COOKIE_SECRET);

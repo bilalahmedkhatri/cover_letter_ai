@@ -9,7 +9,7 @@ async function handle(request: Request) {
         ? new URL(request.url).origin
         : process.env.BILLING_SITE_URL,
   };
-  return createAccountHandlers({
+  const response = await createAccountHandlers({
     env,
     identity: async () => {
       const user = await requestIdentity();
@@ -17,6 +17,8 @@ async function handle(request: Request) {
       return user;
     },
   }).account(request);
+  response.headers.set("Cache-Control", "no-store");
+  return response;
 }
 export const GET = handle;
 export const POST = handle;

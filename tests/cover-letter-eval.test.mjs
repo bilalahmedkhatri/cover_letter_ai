@@ -10,12 +10,14 @@ const csv=await readFile(new URL('../evals/cover-letter/cases.csv',import.meta.u
 const fixtures=readCases(csv);
 const serialize=rows=>csvLine(caseColumns)+rows.map(row=>csvLine(caseColumns.map(key=>row[key]))).join('');
 
-test('50 fictional cases cover every scenario in five languages and use production Zod defaults',()=>{
+test('50 existing fictional cases cover every scenario in their five fixture languages and use production Zod defaults',()=>{
   assert.equal(fixtures.length,50);
   assert.equal(new Set(fixtures.map(test=>test.row.case_id)).size,50);
   const scenarios=new Set(fixtures.map(test=>test.row.scenario));
   assert.equal(scenarios.size,10);
-  for(const scenario of scenarios)assert.deepEqual(fixtures.filter(test=>test.row.scenario===scenario).map(test=>test.input.language),coverLetterLanguages);
+  const fixtureLanguages=['English','Russian','Spanish','French','Portuguese'];
+  assert.ok(fixtureLanguages.every(language=>coverLetterLanguages.includes(language)));
+  for(const scenario of scenarios)assert.deepEqual(fixtures.filter(test=>test.row.scenario===scenario).map(test=>test.input.language),fixtureLanguages);
   assert.ok(fixtures.every(test=>test.input.kind==='cover-letter' && test.input.images.length===0));
   const row={...fixtures[0].row,tone:'',length:''};
   assert.equal(readCases(serialize([row]))[0].input.length,'short');

@@ -23,6 +23,9 @@ const config = {
   },
   async redirects() {
     return [
+      { source: "/new-landing-page", destination: "/en", permanent: false },
+      { source: "/new-landing-page/dashboard", destination: "/en/dashboard", permanent: false },
+      { source: "/new-landing-page/dashboard/:path*", destination: "/en/dashboard/:path*", permanent: false },
       { source: "/", destination: "/en", permanent: true },
       {
         source: "/dashboard/:path*",

@@ -33,8 +33,8 @@ test('cover letter sends only prompt to direct generation with service key and t
  assert.deepEqual(output,{text:'A finished letter',sources:[]});
 });
 
-test('all five languages preserve multiline Unicode answers, including unknown finish status',async()=>{
- for(const [language,text] of [['English','Dear team,\n\nMy project.'],['Russian','Уважаемая команда,\n\nМой проект.'],['Spanish','Estimado equipo:\n\nMi colaboración.'],['French','Madame, Monsieur,\n\nMon expérience.'],['Portuguese','Prezada equipe,\n\nMinha experiência.']]){
+test('all seven languages preserve multiline Unicode answers, including unknown finish status',async()=>{
+ for(const [language,text] of [['English','Dear team,\n\nMy project.'],['Russian','Уважаемая команда,\n\nМой проект.'],['Spanish','Estimado equipo:\n\nMi colaboración.'],['French','Madame, Monsieur,\n\nMon expérience.'],['Portuguese','Prezada equipe,\n\nMinha experiência.'],['Arabic','السادة فريق التوظيف،\n\nعملت على مشروع.'],['Dutch','Geacht team,\n\nMijn project.']]){
   const answer='  '+text+'\n';
   const output=await generateWithModel({...job,input:{...input,language}},{env,fetchImpl:async(_url,options)=>{
    assert.match(JSON.parse(options.body).prompt,new RegExp(language));return result(answer,'unknown');

@@ -20,7 +20,7 @@ export function getLocaleData(locale: Locale) {
   const copy = interfaceCopy(locale);
   return {
     // Preserve the existing English fallback, but send just the selected language.
-    messages: selectMessages(locale, ['about', 'privacy', 'terms', 'themeSwitch', 'footerLinks', 'footerHome', 'footerGenerator', 'footerLegal', 'footerAbout', 'footerPrivacy', 'footerTerms', 'footerCopyright', 'cookieBannerText', 'cookieLearnMore', 'cookieReject', 'cookieAccept', 'backToTop']),
+    messages: selectMessages(locale, ['about', 'privacy', 'terms', 'footerLinks', 'footerHome', 'footerGenerator', 'footerLegal', 'footerAbout', 'footerPrivacy', 'footerTerms', 'footerCopyright', 'cookieBannerText', 'cookieLearnMore', 'cookieReject', 'cookieAccept', 'backToTop']),
     shell: {
       interface: { menu: copy.menu, start: copy.start, language: copy.language },
       resources: resourceLabels[locale],

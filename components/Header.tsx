@@ -1,9 +1,8 @@
 import Link from "next/link";
 import React, { useEffect, useState } from "react";
 import * as DropdownMenu from "@radix-ui/react-dropdown-menu";
-import { Menu, X, Moon, Sun, ChevronDown } from "lucide-react";
+import { Menu, X, ChevronDown } from "lucide-react";
 import { useAccount } from "../contexts/AccountContext";
-import { useTheme } from "../contexts/ThemeContext";
 import Brand from "./Brand";
 import { useLocale } from "../contexts/LocaleContext";
 import { useRoutePath } from "../contexts/RouteContext";
@@ -11,7 +10,7 @@ import { localizedPath } from "../services/routing";
 import { Button } from "./ui/button";
 import LanguageSelector from "./LanguageSelector";
 
-export default function Header() {
+export default function Header({refreshed=false}:{refreshed?:boolean}) {
   const { locale, t, shell } = useLocale();
   const copy = shell.interface;
   const { user } = useAccount();
@@ -29,7 +28,6 @@ export default function Header() {
       {accountLabels[locale][user ? 0 : 1]}
     </Link>
   );
-  const { theme, setTheme } = useTheme();
   const pathname = useRoutePath();
   const blogBase = localizedPath(locale, "/blog");
   const isBlogPage = pathname === blogBase || pathname.startsWith(`${blogBase}/`);
@@ -108,7 +106,7 @@ export default function Header() {
               <DropdownMenu.Content
                 align="start"
                 sideOffset={14}
-                className="header-nav z-50 flex min-w-48 flex-col rounded-xl border border-border bg-card p-2 shadow-lg"
+                className={`header-nav z-50 flex min-w-48 flex-col rounded-xl border border-border bg-card p-2 shadow-lg ${refreshed ? 'marketing-menu' : ''}`}
               >
                 {resourceLinks.map((link, index) => (
                   <DropdownMenu.Item asChild key={index}>
@@ -120,17 +118,7 @@ export default function Header() {
           </DropdownMenu.Root>
         </nav>
         <div className="flex items-center gap-1 sm:gap-2">
-          <LanguageSelector />
-          <Button
-            variant="ghost"
-            size="icon"
-            onClick={() => setTheme(theme === "light" ? "dark" : "light")}
-            aria-label={t("themeSwitch", {
-              theme: theme === "light" ? "dark" : "light",
-            })}
-          >
-            {theme === "light" ? <Moon /> : <Sun />}
-          </Button>
+          <LanguageSelector menuClassName={refreshed ? 'marketing-menu' : ''} />
           <Button asChild size="sm" className="hidden xl:inline-flex">
             <Link href={localizedPath(locale, "/dashboard")}>{copy.start}</Link>
           </Button>
@@ -156,6 +144,7 @@ export default function Header() {
           {links}
           {resourceLinks}
           {accountLink}
+          {refreshed && <Button asChild><Link href={localizedPath(locale, "/dashboard")}>{copy.start}</Link></Button>}
           <Link href={localizedPath(locale, "/privacy")}>{t("privacy")}</Link>
         </nav>
       )}

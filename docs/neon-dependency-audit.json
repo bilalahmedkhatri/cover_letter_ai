@@ -1,0 +1,449 @@
+{
+  "auditReportVersion": 2,
+  "vulnerabilities": {
+    "@better-auth/drizzle-adapter": {
+      "name": "@better-auth/drizzle-adapter",
+      "severity": "low",
+      "isDirect": false,
+      "via": [
+        {
+          "source": 1243465,
+          "name": "@better-auth/drizzle-adapter",
+          "dependency": "@better-auth/drizzle-adapter",
+          "title": "@better-auth/drizzle-adapter: Concurrent requests can exceed rate limits on PostgreSQL",
+          "url": "https://github.com/advisories/GHSA-44jh-23m7-hpcf",
+          "severity": "low",
+          "cwe": [
+            "CWE-307",
+            "CWE-362"
+          ],
+          "cvss": {
+            "score": 3.7,
+            "vectorString": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:L/I:N/A:N"
+          },
+          "range": ">=1.6.17 <1.7.7"
+        }
+      ],
+      "effects": [
+        "better-auth"
+      ],
+      "range": "1.6.17 - 1.7.6",
+      "nodes": [
+        "node_modules/@better-auth/drizzle-adapter"
+      ],
+      "fixAvailable": {
+        "isSemVerMajor": true
+      }
+    },
+    "@better-auth/kysely-adapter": {
+      "name": "@better-auth/kysely-adapter",
+      "severity": "low",
+      "isDirect": false,
+      "via": [
+        {
+          "source": 1243464,
+          "name": "@better-auth/kysely-adapter",
+          "dependency": "@better-auth/kysely-adapter",
+          "title": "@better-auth/drizzle-adapter: Concurrent requests can exceed rate limits on PostgreSQL",
+          "url": "https://github.com/advisories/GHSA-44jh-23m7-hpcf",
+          "severity": "low",
+          "cwe": [
+            "CWE-307",
+            "CWE-362"
+          ],
+          "cvss": {
+            "score": 3.7,
+            "vectorString": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:L/I:N/A:N"
+          },
+          "range": ">=1.6.17 <1.7.0"
+        }
+      ],
+      "effects": [
+        "better-auth"
+      ],
+      "range": ">=1.6.17 <1.7.0",
+      "nodes": [
+        "node_modules/@better-auth/kysely-adapter"
+      ],
+      "fixAvailable": {
+        "isSemVerMajor": true
+      }
+    },
+    "@neondatabase/auth": {
+      "name": "@neondatabase/auth",
+      "severity": "high",
+      "isDirect": true,
+      "via": [
+        "@neondatabase/auth-ui",
+        "better-auth",
+        "zod"
+      ],
+      "effects": [
+        "@neondatabase/auth-ui"
+      ],
+      "range": "*",
+      "nodes": [
+        "node_modules/@neondatabase/auth"
+      ],
+      "fixAvailable": {
+        "isSemVerMajor": true
+      }
+    },
+    "@neondatabase/auth-ui": {
+      "name": "@neondatabase/auth-ui",
+      "severity": "high",
+      "isDirect": false,
+      "via": [
+        "@neondatabase/auth",
+        "better-auth"
+      ],
+      "effects": [
+        "@neondatabase/auth"
+      ],
+      "range": "*",
+      "nodes": [
+        "node_modules/@neondatabase/auth-ui"
+      ],
+      "fixAvailable": {
+        "isSemVerMajor": true
+      }
+    },
+    "@prisma/config": {
+      "name": "@prisma/config",
+      "severity": "high",
+      "isDirect": false,
+      "via": [
+        "effect"
+      ],
+      "effects": [
+        "prisma"
+      ],
+      "range": ">=6.13.0-dev.1",
+      "nodes": [
+        "node_modules/@prisma/config"
+      ],
+      "fixAvailable": {
+        "name": "prisma",
+        "version": "6.12.0",
+        "isSemVerMajor": true
+      }
+    },
+    "better-auth": {
+      "name": "better-auth",
+      "severity": "critical",
+      "isDirect": false,
+      "via": [
+        "@better-auth/drizzle-adapter",
+        "@better-auth/kysely-adapter",
+        {
+          "source": 1243435,
+          "name": "better-auth",
+          "dependency": "better-auth",
+          "title": "better-auth: Device login approval does not show the requesting client or permissions",
+          "url": "https://github.com/advisories/GHSA-q84f-53jg-9ppm",
+          "severity": "high",
+          "cwe": [
+            "CWE-451"
+          ],
+          "cvss": {
+            "score": 8.1,
+            "vectorString": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:U/C:H/I:H/A:N"
+          },
+          "range": ">=1.3.8-beta.3 <1.7.0-rc.3"
+        },
+        {
+          "source": 1243463,
+          "name": "better-auth",
+          "dependency": "better-auth",
+          "title": "@better-auth/drizzle-adapter: Concurrent requests can exceed rate limits on PostgreSQL",
+          "url": "https://github.com/advisories/GHSA-44jh-23m7-hpcf",
+          "severity": "low",
+          "cwe": [
+            "CWE-307",
+            "CWE-362"
+          ],
+          "cvss": {
+            "score": 3.7,
+            "vectorString": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:L/I:N/A:N"
+          },
+          "range": ">=1.6.17 <1.7.7"
+        },
+        {
+          "source": 1243466,
+          "name": "better-auth",
+          "dependency": "better-auth",
+          "title": "better-auth: OAuth Proxy lets an attacker sign in as another user",
+          "url": "https://github.com/advisories/GHSA-r4xp-prcw-77qf",
+          "severity": "high",
+          "cwe": [
+            "CWE-287",
+            "CWE-345"
+          ],
+          "cvss": {
+            "score": 7.4,
+            "vectorString": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:H/A:N"
+          },
+          "range": ">=1.5.0-beta.12 <1.7.7"
+        },
+        {
+          "source": 1243467,
+          "name": "better-auth",
+          "dependency": "better-auth",
+          "title": "better-auth: OAuth state can be used as a Magic Link to sign in as another user",
+          "url": "https://github.com/advisories/GHSA-965c-763c-88jm",
+          "severity": "critical",
+          "cwe": [
+            "CWE-287"
+          ],
+          "cvss": {
+            "score": 9.1,
+            "vectorString": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:N"
+          },
+          "range": ">=1.4.0-beta.18 <1.7.7"
+        }
+      ],
+      "effects": [
+        "@neondatabase/auth",
+        "@neondatabase/auth-ui"
+      ],
+      "range": "1.3.8-beta.3 - 1.7.6",
+      "nodes": [
+        "node_modules/better-auth"
+      ],
+      "fixAvailable": {
+        "isSemVerMajor": true
+      }
+    },
+    "cheerio": {
+      "name": "cheerio",
+      "severity": "moderate",
+      "isDirect": true,
+      "via": [
+        "cheerio-select"
+      ],
+      "effects": [],
+      "range": ">=1.0.0-rc.1",
+      "nodes": [
+        "node_modules/cheerio"
+      ],
+      "fixAvailable": {
+        "name": "cheerio",
+        "version": "0.22.0",
+        "isSemVerMajor": true
+      }
+    },
+    "cheerio-select": {
+      "name": "cheerio-select",
+      "severity": "moderate",
+      "isDirect": false,
+      "via": [
+        "css-select",
+        "css-what"
+      ],
+      "effects": [
+        "cheerio"
+      ],
+      "range": ">=1.0.0",
+      "nodes": [
+        "node_modules/cheerio-select"
+      ],
+      "fixAvailable": {
+        "name": "cheerio",
+        "version": "0.22.0",
+        "isSemVerMajor": true
+      }
+    },
+    "css-select": {
+      "name": "css-select",
+      "severity": "moderate",
+      "isDirect": false,
+      "via": [
+        "css-what"
+      ],
+      "effects": [
+        "cheerio-select"
+      ],
+      "range": "2.1.0 - 6.0.0",
+      "nodes": [
+        "node_modules/css-select"
+      ],
+      "fixAvailable": {
+        "name": "cheerio",
+        "version": "0.22.0",
+        "isSemVerMajor": true
+      }
+    },
+    "css-what": {
+      "name": "css-what",
+      "severity": "moderate",
+      "isDirect": false,
+      "via": [
+        {
+          "source": 1252497,
+          "name": "css-what",
+          "dependency": "css-what",
+          "title": "css-what accepts and re-emits raw CSS structural delimiters in selectors (scope-escape / CSS injection in consumers)",
+          "url": "https://github.com/advisories/GHSA-4x64-245j-54h4",
+          "severity": "moderate",
+          "cwe": [
+            "CWE-116"
+          ],
+          "cvss": {
+            "score": 5.3,
+            "vectorString": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:L/A:N"
+          },
+          "range": ">=3.0.0 <8.1.0"
+        },
+        {
+          "source": 1252498,
+          "name": "css-what",
+          "dependency": "css-what",
+          "title": "css-what: Deeply nested selectors overflow the parser call stack",
+          "url": "https://github.com/advisories/GHSA-2xp8-p559-r942",
+          "severity": "moderate",
+          "cwe": [
+            "CWE-674"
+          ],
+          "cvss": {
+            "score": 5.3,
+            "vectorString": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:L"
+          },
+          "range": ">=2.0.0 <8.1.0"
+        },
+        {
+          "source": 1252499,
+          "name": "css-what",
+          "dependency": "css-what",
+          "title": "css-what: Serializing deeply nested selector ASTs exhausts the call stack",
+          "url": "https://github.com/advisories/GHSA-9j36-46c5-8qff",
+          "severity": "moderate",
+          "cwe": [
+            "CWE-674"
+          ],
+          "cvss": {
+            "score": 5.3,
+            "vectorString": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:L"
+          },
+          "range": ">=3.0.0 <8.1.0"
+        }
+      ],
+      "effects": [
+        "cheerio-select",
+        "css-select"
+      ],
+      "range": "2.0.0 - 8.0.0",
+      "nodes": [
+        "node_modules/css-what"
+      ],
+      "fixAvailable": {
+        "name": "cheerio",
+        "version": "0.22.0",
+        "isSemVerMajor": true
+      }
+    },
+    "effect": {
+      "name": "effect",
+      "severity": "high",
+      "isDirect": false,
+      "via": [
+        {
+          "source": 1248071,
+          "name": "effect",
+          "dependency": "effect",
+          "title": "Effect: ReDoS in Schema.TemplateLiteral compiled regex",
+          "url": "https://github.com/advisories/GHSA-7589-6fvf-x4pw",
+          "severity": "high",
+          "cwe": [
+            "CWE-1333"
+          ],
+          "cvss": {
+            "score": 0,
+            "vectorString": null
+          },
+          "range": "<=3.22.0"
+        }
+      ],
+      "effects": [
+        "@prisma/config"
+      ],
+      "range": "<=3.22.0",
+      "nodes": [
+        "node_modules/effect"
+      ],
+      "fixAvailable": {
+        "name": "prisma",
+        "version": "6.12.0",
+        "isSemVerMajor": true
+      }
+    },
+    "prisma": {
+      "name": "prisma",
+      "severity": "high",
+      "isDirect": true,
+      "via": [
+        "@prisma/config"
+      ],
+      "effects": [],
+      "range": ">=6.13.0-dev.1",
+      "nodes": [
+        "node_modules/prisma"
+      ],
+      "fixAvailable": {
+        "name": "prisma",
+        "version": "6.12.0",
+        "isSemVerMajor": true
+      }
+    },
+    "zod": {
+      "name": "zod",
+      "severity": "high",
+      "isDirect": false,
+      "via": [
+        {
+          "source": 1243066,
+          "name": "zod",
+          "dependency": "zod",
+          "title": "Zod can exhaust memory while validating oversized constrained collections",
+          "url": "https://github.com/advisories/GHSA-mrhx-c7xc-m3w5",
+          "severity": "high",
+          "cwe": [
+            "CWE-770"
+          ],
+          "cvss": {
+            "score": 7.5,
+            "vectorString": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H"
+          },
+          "range": "<4.6.6"
+        }
+      ],
+      "effects": [
+        "@neondatabase/auth"
+      ],
+      "range": "<4.6.6",
+      "nodes": [
+        "node_modules/@neondatabase/auth/node_modules/zod"
+      ],
+      "fixAvailable": {
+        "isSemVerMajor": true
+      }
+    }
+  },
+  "metadata": {
+    "vulnerabilities": {
+      "info": 0,
+      "low": 2,
+      "moderate": 4,
+      "high": 6,
+      "critical": 1,
+      "total": 13
+    },
+    "dependencies": {
+      "prod": 464,
+      "dev": 49,
+      "optional": 84,
+      "peer": 23,
+      "peerOptional": 0,
+      "total": 596
+    }
+  }
+}

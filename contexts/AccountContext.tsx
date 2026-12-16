@@ -12,7 +12,7 @@ export function AccountProvider({ children }: { children: React.ReactNode }) {
   const refresh = useCallback(async () => {
     const request = ++version.current;
     try {
-      const result = await (await getAuthClient())?.getSession();
+      const result = await (await getAuthClient())?.getSession({query:{}});
       if (request === version.current) commit(result?.data?.user as User || null);
     } catch { if (request === version.current) commit(null); }
   }, [commit]);

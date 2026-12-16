@@ -1,0 +1,44 @@
+/* Shared dashboard theme: all routes, sidebar and the account header use one surface. */
+.dashboard-theme {
+  --color-background:237 240 238;
+  --color-card:237 240 238;
+  --color-card-secondary:225 234 228;
+  --color-text-primary:37 54 45;
+  --color-text-secondary:86 109 94;
+  --color-text-muted:100 120 105;
+  --color-border:210 223 214;
+  --color-input-bg:233 239 234;
+  --color-input-placeholder:104 124 110;
+  --color-button-secondary-bg:225 234 228;
+  --color-button-secondary-hover-bg:214 226 217;
+  --color-accent:8 121 77;
+  --sidebar:#e8efea;
+  --sidebar-foreground:#25362d;
+  --sidebar-accent:#dce9df;
+  --sidebar-accent-foreground:#244733;
+  --sidebar-border:#d0dfd4;
+  --sidebar-primary:#08794d;
+  --sidebar-ring:#08794d;
+  background:#edf0ee;
+  color:#25362d;
+  min-height:100dvh;
+}
+.dashboard-theme [data-slot="sidebar-wrapper"] { background:#edf0ee; }
+.dashboard-theme [data-slot="sidebar"] {border-color:#d0dfd4;background:#e8efea;color:#25362d;}
+.dashboard-theme [data-slot="sidebar"] a,.dashboard-theme [data-slot="sidebar"] button {color:#294735;}
+.dashboard-theme [data-slot="sidebar"] [data-active="true"] {background:#dce9df;color:#08794d;}
+.dashboard-theme [data-slot="sidebar"] [data-slot="sidebar-menu-button"]:hover {background:#dce9df;}
+.dashboard-theme .dashboard-workspace {background:#edf0ee;color:#25362d;min-height:100dvh;}
+.dashboard-theme .ws-native {border-radius:0;}
+.dashboard-theme .ws-native-stage {min-height:calc(100dvh - 64px);}
+.dashboard-theme .ws-native-content {max-width:1160px;}
+.dashboard-theme .dashboard-prompt {box-sizing:border-box;field-sizing:fixed;display:block;width:100%;height:clamp(220px,34vh,340px);min-height:220px;overflow-y:auto;overscroll-behavior:contain;}
+.dashboard-theme .dashboard-composer-toolbar {border-top:1px solid #d7e1d9;padding:10px 4px 2px;}
+.dashboard-theme .dashboard-starters > p {line-height:1.55;}
+.dashboard-theme [data-slot="card"] {background:#edf0ee;border-color:#fafffb;box-shadow:7px 7px 18px #cbd2cd85,-7px -7px 18px #ffffffdb;border-radius:18px;}
+.dashboard-theme input,.dashboard-theme textarea,.dashboard-theme select {color:#25362d;}
+.dashboard-theme :focus-visible {outline-color:#08794d;}
+@media(max-width:767px){.dashboard-theme .dashboard-workspace{padding-inline-start:3rem}.dashboard-theme .ws-native-stage{padding:22px 14px}.dashboard-theme .dashboard-prompt{height:220px}}
+
+.dashboard-account-menu {--color-card:237 240 238;--color-card-secondary:225 234 228;--color-text-primary:37 54 45;--color-text-secondary:86 109 94;--color-border:210 223 214;background:#edf0ee;color:#25362d;border:1px solid #d0dfd4;box-shadow:8px 8px 20px #bfcac1,-5px -5px 18px #fff}
+.dashboard-account-menu [role="menuitem"]:focus {background:#dce9df;color:#08794d}

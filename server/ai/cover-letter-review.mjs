@@ -9,6 +9,8 @@ const languageChecks={
   Spanish:'Check agreement, accents, tense and consistent formal address/regional usage.',
   French:'Check agreement, accents, tense, formal address and punctuation spacing.',
   Portuguese:'Check agreement, accents, tense, formal address and consistent Brazilian/European usage.',
+  Arabic:'Check agreement, verb forms, punctuation and natural formal Arabic; do not infer gender from names or assume a specific country.',
+  Dutch:'Check word order, verb agreement, spelling and consistent formal address.',
 };
 const fingerprint=text=>createHash('sha256').update(text).digest('hex');
 const merge=(...groups)=>groups.flat().filter((issue,index,all)=>all.findIndex(other=>other.kind===issue.kind && other.quote===issue.quote)===index).slice(0,24);

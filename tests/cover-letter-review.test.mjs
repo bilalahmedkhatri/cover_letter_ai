@@ -33,7 +33,7 @@ test('review and repair metadata never replace the initial generation title',asy
 
 test('local checks flag multilingual placeholders, unsourced percentages and exact repeated paragraphs',()=>{
  const prepared=prepareCoverLetter(input);
- for(const token of ['[Your name]','[Adresse]','[Courriel]','[Телефон]','[Dirección]','[Endereço]'])assert.ok(localCoverLetterIssues(token,prepared).some(issue=>issue.kind==='placeholder'));
+ for(const token of ['[Your name]','[Adresse]','[Courriel]','[Телефон]','[Dirección]','[Endereço]','[Naam]','[الاسم]'])assert.ok(localCoverLetterIssues(token,prepared).some(issue=>issue.kind==='placeholder'));
  const paragraph='I built a portfolio using HTML and CSS for my personal project.';
  const issues=localCoverLetterIssues(paragraph+'\n\n'+paragraph+'\n\nImproved outcomes by 40%.',prepared);
  assert.ok(issues.some(issue=>issue.kind==='repetition'));assert.ok(issues.some(issue=>issue.kind==='unsupported_number'));
@@ -96,8 +96,8 @@ test('review context overflow is detected before a second HTTP request without t
  assert.equal(calls,1);assert.equal(result.text.length,25000);assert.ok(result.qualityReview.warnings.includes('context_limit'));
 });
 
-test('review language instructions cover all five languages without promising native verification',async()=>{
- for(const language of ['English','Russian','Spanish','French','Portuguese']){
+test('review language instructions cover all seven languages without promising native verification',async()=>{
+ for(const language of ['English','Russian','Spanish','French','Portuguese','Arabic','Dutch']){
   let calls=0;await generateWithCoverLetterReview({...job,input:{...input,language}},{generate:async(_job,options)=>{
    calls++;if(calls===1)return output(clean);assert.ok(options.promptOverride.includes(`Report messages in ${language}`));return output(review([]));
   }});assert.equal(calls,2);

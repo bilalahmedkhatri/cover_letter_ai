@@ -13,7 +13,7 @@ export async function exportLetterPdf(html: string) {
     jsPDF: { unit: 'mm', format: 'a4', orientation: 'portrait' as const },
     pagebreak: { mode: ['css'], avoid: ['p', 'li'] },
     html2canvas: { scale: 2, backgroundColor: '#fff', logging: false,
-      // Export independently of dark mode and Tailwind's modern color functions.
+      // Export with explicit colors independently of Tailwind's modern color functions.
       onclone: (copy: Document) => {
         copy.querySelectorAll('style,link[rel="stylesheet"]').forEach(node => node.remove());
         copy.documentElement.style.cssText = 'background:#fff;color:#111;color-scheme:light';

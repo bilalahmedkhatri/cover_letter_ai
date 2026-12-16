@@ -1,7 +1,7 @@
 export const authConfigured = true;
 // The URL is public configuration. Sessions and credentials are managed by Neon.
 async function createManagedClient() {
-  const {createAuthClient}=await import('@neondatabase/auth/next');
+  const {createAuthClient}=await import('@neon/auth/next');
   return createAuthClient();
 }
 type AuthClient = Awaited<ReturnType<typeof createManagedClient>>;
@@ -14,7 +14,7 @@ export function getAuthClient(): Promise<AuthClient | null> {
 export async function accessToken() {
   const authClient = await getAuthClient();
   if (!authClient) throw new Error('Account service is not configured yet.');
-  try { const result=await authClient.token(); if(result.error || !result.data?.token)throw new Error('Please sign in again.'); return result.data.token; }
+  try { const result=await authClient.token({query:{}}); if(result.error || !result.data?.token)throw new Error('Please sign in again.'); return result.data.token; }
   catch (error) {
     if (error instanceof TypeError) throw new Error('Cannot connect to the sign-in service. Check your connection and reload your account.');
     throw error;

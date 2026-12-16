@@ -1,9 +1,9 @@
 import { z } from 'zod';
 
 export const coverLetterPromptVersion = 'cover-letter.v1';
-export const coverLetterLanguages = Object.freeze(['English', 'Russian', 'Spanish', 'French', 'Portuguese']);
+export const coverLetterLanguages = Object.freeze(['English', 'Russian', 'Spanish', 'French', 'Portuguese', 'Arabic', 'Dutch']);
 export const coverLetterWordTargets = Object.freeze({short:'120–180 words',medium:'250–350 words',long:'350–450 words'});
-const languageCodes = Object.freeze({English:'en',Russian:'ru',Spanish:'es',French:'fr',Portuguese:'pt'});
+const languageCodes = Object.freeze({English:'en',Russian:'ru',Spanish:'es',French:'fr',Portuguese:'pt',Arabic:'ar',Dutch:'nl'});
 
 // Count Unicode code points like the FastAPI contract. Validate before trimming.
 const text = max => z.string()
@@ -42,7 +42,7 @@ export function parseCoverLetterInput(input) {
   if (!result.success) {
     const field = result.error.issues[0]?.path[0];
     throw new Error(field === 'images' ? 'This gateway accepts text only. Remove images and paste their relevant text.'
-      : field === 'language' ? 'Choose English, Russian, Spanish, French or Portuguese for your cover letter.'
+      : field === 'language' ? 'Choose English, Russian, Spanish, French, Portuguese, Arabic or Dutch for your cover letter.'
       : `Please check ${typeof field === 'string' ? field : 'your cover-letter input'}.`);
   }
   return result.data;
@@ -63,7 +63,7 @@ export const preparedCoverLetterSchema = z.object({
   reference:z.object({url:referenceUrl,contentsRetrieved:z.literal(false)}).nullable(),
   preferences:z.object({
     language:z.enum(coverLetterLanguages),
-    languageCode:z.enum(['en','ru','es','fr','pt']),
+    languageCode:z.enum(['en','ru','es','fr','pt','ar','nl']),
     tone:z.enum(['Formal','Concise','Enthusiastic','Professional']),
     targetLength:z.enum(Object.values(coverLetterWordTargets)),
     customInstruction:z.string(),

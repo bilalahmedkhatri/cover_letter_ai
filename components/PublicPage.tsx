@@ -6,11 +6,11 @@ import { getPageCopy } from '@/lib/locale-data';
 import { PageCopyProvider } from '@/contexts/PageCopyContext';
 import PageArticle from './PageArticle';
 
-export default function PublicPage({ page, locale: code, children }: { page: Page; locale: string; children: ReactNode }) {
+export default function PublicPage({ page, locale: code, children, includeArticle=true }: { page: Page; locale: string; children: ReactNode; includeArticle?: boolean }) {
   if (!localeCodes.includes(code as Locale)) notFound();
   const locale = code as Locale;
   return <main className="mx-auto max-w-screen-xl px-5 py-12 sm:px-8 lg:px-10">
     <PageCopyProvider value={getPageCopy(locale, page)}>{children}</PageCopyProvider>
-    {page !== '/guides' && <PageArticle page={page} locale={locale}/>}
+    {includeArticle && page !== '/guides' && <PageArticle page={page} locale={locale}/>}
   </main>;
 }

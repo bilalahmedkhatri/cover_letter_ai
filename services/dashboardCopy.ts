@@ -83,8 +83,6 @@ const rows: Record<string, readonly [string, string, string, string, string, str
   'Loading account…': ['Загрузка аккаунта…', 'Cargando cuenta…', 'Chargement du compte…', 'Carregando conta…', 'Account laden…', 'جارٍ تحميل الحساب…'],
   'Profile & settings': ['Профиль и настройки', 'Perfil y ajustes', 'Profil et paramètres', 'Perfil e configurações', 'Profiel en instellingen', 'الملف الشخصي والإعدادات'],
   'Plan & usage': ['Тариф и использование', 'Plan y uso', 'Offre et utilisation', 'Plano e uso', 'Abonnement en gebruik', 'الخطة والاستخدام'],
-  'Light theme': ['Светлая тема', 'Tema claro', 'Thème clair', 'Tema claro', 'Licht thema', 'المظهر الفاتح'],
-  'Dark theme': ['Тёмная тема', 'Tema oscuro', 'Thème sombre', 'Tema escuro', 'Donker thema', 'المظهر الداكن'],
   'Signing out…': ['Выходим…', 'Cerrando sesión…', 'Déconnexion…', 'Saindo…', 'Uitloggen…', 'جارٍ تسجيل الخروج…'],
   'Log out': ['Выйти', 'Cerrar sesión', 'Se déconnecter', 'Sair', 'Uitloggen', 'تسجيل الخروج'],
   'Unable to sign out.': ['Не удалось выйти.', 'No se pudo cerrar sesión.', 'Impossible de se déconnecter.', 'Não foi possível sair.', 'Uitloggen mislukt.', 'تعذر تسجيل الخروج.'],

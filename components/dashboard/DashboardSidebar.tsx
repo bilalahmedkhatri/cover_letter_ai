@@ -4,14 +4,13 @@ import Link from 'next/link';
 import { usePathname, useRouter } from 'next/navigation';
 import { useState } from 'react';
 import * as DropdownMenu from '@radix-ui/react-dropdown-menu';
-import { UserRound, ChevronsUpDown, LogOut, Settings, CreditCard, Moon, Sun, History } from 'lucide-react';
+import { UserRound, ChevronsUpDown, LogOut, Settings, CreditCard, History } from 'lucide-react';
 import ChatHistory from './ChatHistory';
 import { Sidebar, SidebarHeader, SidebarContent, SidebarFooter, SidebarGroup, SidebarMenu, SidebarMenuItem, SidebarMenuButton, SidebarTrigger, useSidebar } from '@/components/ui/sidebar';
 import Brand from '@/components/Brand';
 import { Button } from '@/components/ui/button';
 import { useLocale } from '@/contexts/LocaleContext';
 import { useAccount } from '@/contexts/AccountContext';
-import { useTheme } from '@/contexts/ThemeContext';
 import { useSignOut } from '@/hooks/use-sign-out';
 import { useFormState } from '@/contexts/FormStateContext';
 import { dashboardNavigation } from '@/services/dashboardNavigation';
@@ -20,7 +19,6 @@ export default function DashboardSidebar() {
   const d = useDashboardCopy();
   const { locale } = useLocale();
   const { user } = useAccount();
-  const { theme, setTheme } = useTheme();
   const pathname = usePathname();
   const router = useRouter();
   const { setUserData } = useFormState();
@@ -59,10 +57,9 @@ export default function DashboardSidebar() {
             <span className="flex size-7 shrink-0 items-center justify-center rounded-full bg-emerald-500/10 text-emerald-500"><UserRound className="size-5" /></span>
             {!collapsed && <><span className="grid min-w-0 flex-1 text-start"><span className="truncate font-semibold">{user?.name || d('Your account')}</span><span className="truncate text-xs text-text-secondary">{user?.email || d('Loading account…')}</span></span><ChevronsUpDown className="size-4 shrink-0" /></>}
           </SidebarMenuButton></DropdownMenu.Trigger>
-          <DropdownMenu.Portal><DropdownMenu.Content side={isMobile ? 'top' : locale === 'ar' ? 'left' : 'right'} align="end" sideOffset={8} className="z-50 min-w-56 rounded-xl border border-border bg-card p-1.5 text-text-primary shadow-lg">
+          <DropdownMenu.Portal><DropdownMenu.Content side={isMobile ? 'top' : locale === 'ar' ? 'left' : 'right'} align="end" sideOffset={8} className="dashboard-account-menu z-50 min-w-56 rounded-xl border border-border bg-card p-1.5 text-text-primary shadow-lg">
             <DropdownMenu.Item asChild className={itemClass}><Link href={`/${locale}/dashboard/settings`} onClick={() => setOpenMobile(false)}><Settings size={16} />{d('Profile & settings')}</Link></DropdownMenu.Item>
             <DropdownMenu.Item asChild className={itemClass}><Link href={`/${locale}/dashboard/billing`} onClick={() => setOpenMobile(false)}><CreditCard size={16} />{d('Plan & usage')}</Link></DropdownMenu.Item>
-            <DropdownMenu.Item className={itemClass} onSelect={() => setTheme(theme === 'dark' ? 'light' : 'dark')}>{theme === 'dark' ? <Sun size={16} /> : <Moon size={16} />}{theme === 'dark' ? d('Light theme') : d('Dark theme')}</DropdownMenu.Item>
             <DropdownMenu.Separator className="my-1 h-px bg-border" />
             <DropdownMenu.Item className={itemClass} disabled={busy} onSelect={() => { void logout(); }}><LogOut size={16} />{busy ? d('Signing out…') : d('Log out')}</DropdownMenu.Item>
           </DropdownMenu.Content></DropdownMenu.Portal>

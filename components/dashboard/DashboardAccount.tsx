@@ -29,7 +29,7 @@ export default function DashboardAccount({ children, workflows }: { children: Re
   }, []);
   useEffect(() => { void refresh(); }, [refresh, user?.id, pathname]);
   return <Context.Provider value={{ data, refresh, workflows }}>
-    <div aria-label={d('Subscription and credits')} className="mx-auto mb-6 flex min-h-5 w-full max-w-7xl justify-end text-sm">
+    <div aria-label={d('Subscription and credits')} className="mx-auto mb-4 flex min-h-10 w-full max-w-7xl items-center justify-end px-4 pt-3 text-sm sm:px-6 lg:px-8">
       {error ? <span role="status" aria-label={d('Plan unavailable')}>—</span> : data ?
         <Link href={`/${locale}/dashboard/billing`} className="font-medium">{plan === 'Free' ? d('Free') : plan.charAt(0).toUpperCase() + plan.slice(1)} {new Intl.NumberFormat(locale).format(data.account?.active ? data.account.credits : 0)} {d('Credits')}</Link>
       : null}

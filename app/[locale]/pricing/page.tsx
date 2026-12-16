@@ -1,12 +1,12 @@
-import Content from '@/components/PricingPage';
-import PublicPage from "@/components/PublicPage";
-import { pageMetadata } from "@/lib/page-metadata";
+import LocalizedPricing from '@/components/marketing/LocalizedPricing';
+import type { Locale } from '@/types';
+import { marketingPageMetadata } from "@/lib/marketing-page-metadata";
 export const generateMetadata = ({
   params,
 }: {
   params: Promise<{ locale: string }>;
-}) => pageMetadata(params, "/pricing");
+}) => marketingPageMetadata(params, "pricing");
 export default async function Page({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;
-  return <PublicPage locale={locale} page="/pricing"><Content/></PublicPage>;
+  return <LocalizedPricing locale={locale as Locale}/>;
 }

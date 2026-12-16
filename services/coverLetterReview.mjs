@@ -29,7 +29,7 @@ export function localCoverLetterIssues(draft, prepared) {
   const add=(kind,quote,message,suggestion)=>{
     if(issues.length<12 && !issues.some(issue=>issue.kind===kind && issue.quote===quote))issues.push({kind,quote:quote.slice(0,500),message,suggestion,sourceIds:[]});
   };
-  const placeholders=/\[(?:your|insert|company|recipient|name|date|position|role|address|email|phone|adresse|courriel|t[ée]l[ée]phone|code postal|ville|nom|nombre|direcci[oó]n|correo|tel[ée]fono|endere[cç]o|telefone|nome|имя|адрес|телефон|дата|ваш|название)[^\]\n]{0,120}\]|\{\{[^}\n]{1,120}\}\}/giu;
+  const placeholders=/\[(?:your|insert|company|recipient|name|date|position|role|address|email|phone|adresse|courriel|t[ée]l[ée]phone|code postal|ville|nom|nombre|direcci[oó]n|correo|tel[ée]fono|endere[cç]o|telefone|nome|имя|адрес|телефон|дата|ваш|название|naam|adres|telefoon|datum|bedrijf|functie|الاسم|العنوان|الهاتف|التاريخ|الشركة|الوظيفة|اسمك)[^\]\n]{0,120}\]|\{\{[^}\n]{1,120}\}\}/giu;
   for(const match of draft.matchAll(placeholders))add('placeholder',match[0],'An unfinished template field remains in the draft.','Supply the actual information or remove this field.');
   const sourceText=prepared.sources.map(source=>source.text).join('\n');
   const sourceNumbers=new Set(sourceText.match(/\d+(?:[.,]\d+)?/gu) || []);

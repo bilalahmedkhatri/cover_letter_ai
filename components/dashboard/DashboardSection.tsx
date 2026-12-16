@@ -1,4 +1,5 @@
 import { requireUser } from "@/lib/auth/access";
+import WorkspaceDesign from "./WorkspaceDesign";
 import DashboardHome from "./DashboardHome";
 import AccountPanel from "./AccountPanel";
 import Generator from "@/components/generator/Generator";
@@ -29,5 +30,6 @@ export default async function DashboardSection({
   ) : (
     <AccountPanel section={view} />
   );
-  return <DashboardPage centered={view === "overview"}>{content}</DashboardPage>;
+  const styled = true;
+  return <DashboardPage centered={view === "overview"}>{styled ? <WorkspaceDesign>{content}</WorkspaceDesign> : content}</DashboardPage>;
 }

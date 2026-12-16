@@ -59,10 +59,34 @@ const copies = {
       ['Reconversion','Reliez votre expérience à une nouvelle voie.','Domaine précédent : [votre travail précédent]\nRaison de la reconversion : [votre motivation réelle]\nCompétences transférables : [exemples pertinents pour ce poste]\nFormation ou projets : [travaux terminés, le cas échéant]'],
     ],
   },
+  Arabic: {
+    intro:'ابدأ بقالب. استبدل النص بين الأقواس بمعلوماتك الحقيقية، واحذف ما لا ينطبق عليك.',
+    tip:'أضف سيرتك الذاتية أو رابط الوظيفة باستخدام +. متطلبات الوظيفة سياق للطلب وليست دليلًا على خبرتك.',
+    replace:'هل تريد استبدال النص الحالي؟', warning:'سيستبدل القالب النص الذي كتبته. ستبقى الملفات والروابط ولغة الإخراج المحددة كما هي.', cancel:'الاحتفاظ بنصي', use:'استخدام القالب',
+    start:'اكتب خطاب تقديم مخصصًا لهذه الوظيفة باستخدام الحقائق المذكورة أدناه فقط.', end:'استخدم أسلوبًا مهنيًا. لا تختلق خبرات أو بيانات اتصال. احذف أي معلومات لم أقدمها.',
+    fields:['الوظيفة المستهدفة: [المسمى الوظيفي]','الجهة: [اسم الشركة]','متطلبات الوظيفة: [ألصق المتطلبات منفصلة عن خبرتك]','اسمي: [اسمك]','سبب اهتمامي بالوظيفة والجهة: [أسبابك المحددة]','المستلم: [الاسم إن كان معروفًا، وإلا فاستخدم تحية مناسبة]','التوقيع: [اسمك]','بيانات الاتصال: [اختياري؛ احذفها إذا لم تكن مطلوبة]'],
+    templates:[
+      ['أول وظيفة','المشاريع والدراسة والمهارات القابلة للنقل.','التعليم أو التدريب: [المؤهل والمواد ذات الصلة]\nالمشاريع أو التدريب العملي أو التطوع: [ما قمت به فعليًا]\nالمهارات ذات الصلة: [مهارات يمكنك إثباتها]'],
+      ['وظيفة تتطلب خبرة','الخبرة العملية والإنجازات المحددة.','الخبرة ذات الصلة: [الوظيفة والمسؤوليات والمدة]\nالإنجازات: [أمثلة محددة؛ أدرج الأرقام الصحيحة فقط]\nالمهارات ذات الصلة: [مهارات تناسب الوظيفة]'],
+      ['تغيير المسار المهني','اربط خبرتك السابقة باتجاهك الجديد.','المجال السابق: [عملك السابق]\nسبب تغيير المسار: [دافعك الحقيقي]\nالمهارات القابلة للنقل: [أمثلة ترتبط بهذه الوظيفة]\nالتدريب أو المشاريع ذات الصلة: [أعمال أنجزتها، إن وجدت]'],
+    ],
+  },
+  Dutch: {
+    intro:'Begin met een sjabloon. Vervang de tekst tussen haakjes door je eigen gegevens en verwijder wat niet van toepassing is.',
+    tip:'Voeg je cv of een vacaturelink toe met +. Vacature-eisen geven context, maar bewijzen je ervaring niet.',
+    replace:'Je huidige tekst vervangen?', warning:'Het sjabloon vervangt je tekst. Bijlagen, links en de gekozen uitvoertaal blijven behouden.', cancel:'Mijn tekst behouden', use:'Sjabloon gebruiken',
+    start:'Schrijf een sollicitatiebrief voor deze functie en gebruik alleen de onderstaande feiten.', end:'Houd de toon professioneel. Verzin geen ervaring of contactgegevens. Laat informatie weg die ik niet heb gegeven.',
+    fields:['Gewenste functie: [functietitel]','Bedrijf: [bedrijfsnaam]','Vacature-eisen: [plak de eisen apart van je eigen ervaring]','Mijn naam: [je naam]','Waarom deze functie en dit bedrijf: [je concrete redenen]','Geadresseerde: [naam, als die bekend is; gebruik anders een neutrale aanhef]','Ondertekening: [je naam]','Contactgegevens: [optioneel; verwijder deze regel als die niet nodig is]'],
+    templates:[
+      ['Eerste baan','Opleiding, projecten en overdraagbare vaardigheden.','Opleiding of training: [diploma en relevante vakken]\nProjecten, stages of vrijwilligerswerk: [wat je daadwerkelijk hebt gedaan]\nRelevante vaardigheden: [vaardigheden die je kunt aantonen]'],
+      ['Ervaren kandidaat','Relevante werkervaring en concrete resultaten.','Relevante ervaring: [functie, verantwoordelijkheden en duur]\nResultaten: [concrete voorbeelden; gebruik alleen cijfers die kloppen]\nRelevante vaardigheden: [vaardigheden die passen bij de functie]'],
+      ['Carrièreswitch','Verbind je ervaring met een nieuwe richting.','Vorig werkgebied: [je eerdere werk]\nReden voor de overstap: [je werkelijke motivatie]\nOverdraagbare vaardigheden: [voorbeelden die relevant zijn voor deze functie]\nOpleiding of projecten: [afgerond werk, indien van toepassing]'],
+    ],
+  },
 };
 
 export function coverLetterTemplateCopy(locale, outputLanguage) {
-  const language=Object.hasOwn(copies,outputLanguage) ? outputLanguage : {en:'English',ru:'Russian',pt:'Portuguese',es:'Spanish',fr:'French'}[locale];
+  const language=Object.hasOwn(copies,outputLanguage) ? outputLanguage : {en:'English',ru:'Russian',pt:'Portuguese',es:'Spanish',fr:'French',ar:'Arabic',nl:'Dutch'}[locale];
   const copy=copies[language] || copies.English;
   return {...copy,templates:copy.templates.map(([title,hint,background])=>({title,hint,prompt:[copy.start,'',...copy.fields.slice(0,4),background,...copy.fields.slice(4),'',copy.end].join('\n')}))};
 }

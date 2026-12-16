@@ -13,7 +13,7 @@ export const metadata: Metadata = {
   },
   description:
     "Write thoughtful job cover letters, university applications and professional outreach emails.",
-  icons: { icon: "/icon.svg?v=3", apple: "/icon.svg?v=3" },
+  icons: { icon: "/icon.svg?v=4", apple: "/icon.svg?v=4" },
   openGraph: {type:'website',siteName:'ailettergen',images:[socialImage]},
   twitter: {card:'summary_large_image',images:[socialImage]},
 };
@@ -27,7 +27,7 @@ export default async function RootLayout({
     <html
       lang={locale}
       dir={locale === "ar" ? "rtl" : "ltr"}
-      className="dark theme-dark"
+      className="theme-light"
       data-scroll-behavior="smooth"
       suppressHydrationWarning
     >

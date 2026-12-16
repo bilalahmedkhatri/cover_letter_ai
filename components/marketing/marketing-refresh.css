@@ -1,0 +1,26 @@
+/* Only explicitly selected public marketing routes receive the new palette. */
+.marketing-refresh,.marketing-menu{--color-background:237 240 238;--color-card:237 240 238;--color-card-secondary:228 235 230;--color-text-primary:32 42 35;--color-text-secondary:92 111 99;--color-text-muted:112 132 119;--color-border:211 223 214;--color-input-bg:247 249 247;--color-input-placeholder:112 132 119;--color-button-secondary-bg:237 240 238;--color-button-secondary-hover-bg:225 234 228;--color-header-bg:237 240 238;--color-accent:28 111 64;color-scheme:light;background:#edf0ee;color:#202a23;font-family:Arial,Helvetica,sans-serif}
+.marketing-refresh .site-header{background:#edf0eef2;box-shadow:0 3px 15px #adbbaf15;border-bottom:1px solid #d7e0d9}
+.marketing-refresh .site-header>div{max-width:1232px;height:88px}
+.marketing-refresh .header-nav{font-size:14px}
+.marketing-menu{border:1px solid #ffffffaa;box-shadow:8px 8px 18px #cdd5d0,-5px -5px 15px #ffffff;border-radius:15px}
+.marketing-refresh .editorial-title{font-size:clamp(2.2rem,4.5vw,3.7rem);font-weight:400;line-height:1.1;letter-spacing:-.045em}
+.marketing-refresh .section-title{font-weight:400;letter-spacing:-.03em}
+.marketing-refresh main{padding-block:58px;max-width:1160px}
+.marketing-refresh [data-slot=card],.marketing-refresh main .bg-card,.marketing-refresh main .bg-card-secondary,.marketing-refresh main nav[data-page-article],.marketing-refresh [data-page-article]>nav{border:1px solid #ffffff85;border-radius:18px;background:#edf0ee;box-shadow:7px 7px 17px #cdd5d0,-7px -7px 17px #ffffff;color:#202a23}
+.marketing-refresh main a.text-accent,.marketing-refresh [data-page-article] a{color:#276e42}
+.marketing-refresh [data-slot=button][data-variant=default]{background:#1c6f40;color:white;box-shadow:4px 4px 9px #c5d1c9,-4px -4px 9px #ffffff;border-radius:9px}
+.marketing-refresh [data-slot=button][data-variant=outline]{background:#edf0ee;color:#335b40;border:1px solid #ffffff80;box-shadow:4px 4px 9px #ccd5ce,-4px -4px 9px #ffffff;border-radius:9px}
+.marketing-refresh .refresh-footer{padding:48px 28px 25px;border-top:1px solid #d5dfd7;margin-top:60px}
+.marketing-refresh .refresh-footer-inner{max-width:1160px;margin:auto}
+.marketing-refresh .refresh-footer-grid{display:grid;grid-template-columns:1.6fr 1fr 1fr 1fr;gap:35px}
+.marketing-refresh .refresh-footer p{font-size:14px;line-height:1.7;color:#65796c;margin-top:18px;max-width:320px}
+.marketing-refresh .refresh-footer nav{display:flex;flex-direction:column;gap:12px;align-items:flex-start}
+.marketing-refresh .refresh-footer h3{font-size:12px;text-transform:uppercase;letter-spacing:.08em;margin-bottom:6px;color:#718679}
+.marketing-refresh .refresh-footer nav a{font-size:14px;color:#4c6957}
+.marketing-refresh .refresh-footer nav a:hover{text-decoration:underline;text-underline-offset:4px}
+.marketing-refresh .refresh-footer-bottom{margin-top:35px;padding-top:25px;border-top:1px solid #d5dfd7;font-size:12px;color:#7c8d81}
+@media(max-width:760px){.marketing-refresh main{padding-block:35px}.marketing-refresh .site-header>div{height:76px}.marketing-refresh .refresh-footer{padding:35px 24px 25px}.marketing-refresh .refresh-footer-grid{grid-template-columns:1fr 1fr;gap:30px 22px}.marketing-refresh .refresh-footer-brand{grid-column:1/-1}.marketing-refresh .editorial-title{letter-spacing:-.04em}.marketing-refresh [data-slot=card]{border-radius:15px}}
+.marketing-refresh .nl.mp-native{padding:0;min-height:0;background:none}.marketing-refresh .mp-native .mp-content{padding:12px 0 20px}.marketing-refresh .mp-native .nl-card{color:#202a23}.marketing-refresh .mp-native .mp-hero{margin-top:10px}
+.marketing-refresh main.nl{max-width:none;padding:0}
+.marketing-refresh main.nl-login-stage{max-width:none}

@@ -11,9 +11,10 @@ export async function proxy(request: NextRequest) {
   headers.set("x-site-locale", locale);
   // Unknown prefixes otherwise match [locale] and can stream a 200 fallback.
   // Preserve the requested URL while rendering our existing 404 with its status.
-  const publicFiles = ["/", "/icon.svg", "/pdf.worker.min.mjs", "/robots.txt", "/sitemap.xml", "/llms.txt", "/opengraph-image", "/yandex_e414fd136d3a26e8.html", "/BingSiteAuth.xml"];
+  const publicFiles = ["/new-landing-page", "/new-landing-page/conversation-scene.png", "/images/ailettergen-original-under-100kb.webp", "/", "/icon.svg", "/pdf.worker.min.mjs", "/robots.txt", "/sitemap.xml", "/llms.txt", "/opengraph-image", "/yandex_e414fd136d3a26e8.html", "/BingSiteAuth.xml"];
+  const reviewRoute = /^\/new-landing-page(?:\/(?:features|guides|compare|pricing|about|privacy|terms|guest-post|login|register|forgot-password|reset-password))?\/?$/.test(request.nextUrl.pathname);
   const missingArticle = supportedLocale && request.nextUrl.pathname.startsWith(`/${locale}/blog/`) && resolveRoute(request.nextUrl.pathname).page === '/404';
-  if (missingArticle || (!supportedLocale && !publicFiles.includes(request.nextUrl.pathname))) {
+  if (missingArticle || (!supportedLocale && !reviewRoute && !publicFiles.includes(request.nextUrl.pathname))) {
     return NextResponse.rewrite(new URL(`/${locale}/__not-found`, request.url), {
       status: 404,
       request: { headers },

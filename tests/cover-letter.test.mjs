@@ -5,15 +5,16 @@ import {coverLetterInputSchema,parseCoverLetterInput,prepareCoverLetter,coverLet
 import {validateGeneration,generationPrompt} from '../services/workflow.mjs';
 import {gatewayQuery,generateWithModel} from '../server/ai/providers.mjs';
 import {createAIHandler} from '../server/ai/handler.mjs';
+import {coverLetterTemplateCopy} from '../services/coverLetterTemplateCopy.mjs';
 
 const input={kind:'cover-letter',name:'Alex',recipient:'Hiring team',description:'The job needs team leadership and Python. My own project used HTML.',
   resumeText:'Built a portfolio.\n\nHelped a teammate with CSS.',skills:'HTML and CSS',experience:'Assisted with a website.',language:'English',tone:'Professional',length:'medium',url:''};
 const env={NODE_ENV:'development',AI_GATEWAY_GENERATE_URL:'https://gateway.example/api/v1/generate/',AI_GATEWAY_API_KEY:'isolated-test-key'};
 const requestId='11111111-1111-4111-8111-111111111111';
 
-test('cover-letter schema supports exactly five languages without changing private workflows',()=>{
+test('cover-letter schema supports all seven interface languages without changing private workflows',()=>{
  for(const language of coverLetterLanguages)assert.equal(validateGeneration({...input,language}).language,language);
- for(const language of ['Arabic','Dutch','english','Fake'])assert.throws(()=>validateGeneration({...input,language}),/Choose English/);
+ for(const language of ['english','Fake'])assert.throws(()=>validateGeneration({...input,language}),/Choose English/);
  assert.equal(validateGeneration({...input,kind:'university',language:'Arabic'}).language,'Arabic');
  assert.equal(validateGeneration({...input,kind:'email',language:'Dutch'}).language,'Dutch');
 });
@@ -62,7 +63,7 @@ test('brief-only and URL-only input stay sparse without fabricated identity, sou
 });
 
 test('versioned prompt is deterministic and language/length choices are explicit without model settings',()=>{
- const codes={English:'en',Russian:'ru',Spanish:'es',French:'fr',Portuguese:'pt'};
+ const codes={English:'en',Russian:'ru',Spanish:'es',French:'fr',Portuguese:'pt',Arabic:'ar',Dutch:'nl'};
  for(const language of coverLetterLanguages){
   const prepared=JSON.parse(coverLetterPrompt({...input,language,length:'long'}));
   assert.equal(prepared.preferences.languageCode,codes[language]);assert.equal(prepared.preferences.targetLength,'350–450 words');
@@ -70,6 +71,15 @@ test('versioned prompt is deterministic and language/length choices are explicit
   assert.equal(Object.hasOwn(prepared,'model'),false);
  }
  assert.equal(generationPrompt(input),coverLetterPrompt(input));assert.equal(coverLetterPrompt(input),coverLetterPrompt(input));
+});
+
+test('Arabic and Dutch starter templates follow page locale and explicit output language',()=>{
+  for(const [locale,language,fragment] of [['ar','Arabic','اكتب خطاب تقديم'],['nl','Dutch','Schrijf een sollicitatiebrief']]){
+    const page=coverLetterTemplateCopy(locale);
+    const selected=coverLetterTemplateCopy('en',language);
+    assert.match(page.templates[0].prompt,new RegExp(fragment));
+    assert.deepEqual(page.templates,selected.templates);
+  }
 });
 
 test('custom instructions remain data and anti-fabrication/precedence rules are part of the dispatched prompt',()=>{
