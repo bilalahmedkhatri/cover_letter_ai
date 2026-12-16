@@ -33,8 +33,8 @@ export const coverLetterInputSchema = z.object({
   url:referenceUrl.default(''),
   operation:z.enum(['standard','premium']).default('standard'),
   images:z.array(z.never()).max(0).default([]),
-}).refine(input => Boolean(input.description || input.url), {
-  path:['description'], message:'Add your brief or a job posting URL.',
+}).refine(input => Boolean(input.description), {
+  path:['description'], message:'Add the job details and your relevant background in the brief. A URL alone is not read.',
 });
 
 export function parseCoverLetterInput(input) {
@@ -43,6 +43,7 @@ export function parseCoverLetterInput(input) {
     const field = result.error.issues[0]?.path[0];
     throw new Error(field === 'images' ? 'This gateway accepts text only. Remove images and paste their relevant text.'
       : field === 'language' ? 'Choose English, Russian, Spanish, French, Portuguese, Arabic or Dutch for your cover letter.'
+      : field === 'description' ? 'Add the job details and your relevant background in the brief. A URL alone is not read.'
       : `Please check ${typeof field === 'string' ? field : 'your cover-letter input'}.`);
   }
   return result.data;

@@ -52,12 +52,12 @@ test('preparation preserves all source excerpts and separates mixed brief from a
  assert.equal(JSON.stringify(input),before);
 });
 
-test('brief-only and URL-only input stay sparse without fabricated identity, source retrieval or confidence',()=>{
+test('brief-only input stays sparse and a URL is never treated as retrieved job details',()=>{
  const brief=prepareCoverLetter({kind:'cover-letter',description:'My name is Alex. I built a portfolio.'});
  assert.equal(brief.context.sourceAvailability,'brief_only');assert.equal(brief.applicant.name,null);assert.equal(brief.recipient,null);
  assert.equal(brief.sources.length,1);assert.match(brief.sources[0].text,/Alex/);
- const url=prepareCoverLetter({kind:'cover-letter',url:'https://example.com/job'});
- assert.equal(url.context.sourceAvailability,'url_only');assert.deepEqual(url.sources,[]);
+ assert.throws(()=>parseCoverLetterInput({kind:'cover-letter',url:'https://example.com/job'}),/URL alone is not read/);
+ const url=prepareCoverLetter({kind:'cover-letter',description:'Applying for the designer role. I built a portfolio.',url:'https://example.com/job'});
  assert.deepEqual(url.reference,{url:'https://example.com/job',contentsRetrieved:false});
  for(const value of ['javascript:alert(1)','https://user:secret@example.com'])assert.throws(()=>parseCoverLetterInput({...input,url:value}));
 });
