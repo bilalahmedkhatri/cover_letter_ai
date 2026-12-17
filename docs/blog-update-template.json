@@ -1,0 +1,8 @@
+{
+  "table": "blog_posts",
+  "id": 999999999,
+  "set": {
+    "title": "Reviewed title",
+    "excerpt": "Reviewed summary"
+  }
+}

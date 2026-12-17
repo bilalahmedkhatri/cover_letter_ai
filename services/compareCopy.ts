@@ -23,7 +23,7 @@ export const compareTranslations: Partial<Record<Locale, CompareCopy>> = {
     checked: 'Fuentes oficiales consultadas el 12 de octubre de 2026. Precios publicados en USD; los impuestos, el cambio de divisa y las promociones pueden variar. Los precios de la competencia pueden cambiar.',
     fair: 'Rezi y Teal también ofrecen opciones gratuitas. La facturación a más largo plazo y las promociones pueden reducir el precio efectivo. Nuestros planes Plus ($20) y Pro ($28) también están por debajo de estos planes concretos de $29, pero no afirmamos ser la herramienta más barata ni ofrecer un uso ilimitado equivalente.',
     choiceTitle: '¿Qué opción encaja con tu candidatura?',
-    choice: 'Elige un espacio centrado en la escritura si necesitas redactar y mejorar una carta o un correo. Considera una suite profesional más amplia si también necesitas crear un currículum, hacer seguimiento de candidaturas o recibir revisiones de expertos. Compara las funciones que realmente usarás, además del precio.',
+    choice: "Elige un espacio para cartas de presentación si necesitas redactar y revisar una candidatura. Considera una plataforma más amplia si también necesitas crear un currículum o seguir solicitudes.",
     featuresTitle: 'Explora las funciones de redacción', start: 'Abrir el espacio de redacción',
   },
   fr: {
@@ -38,7 +38,7 @@ export const compareTranslations: Partial<Record<Locale, CompareCopy>> = {
     checked: 'Sources officielles consultées le 12 octobre 2026. Prix publiés en USD ; taxes, conversion de devise et promotions peuvent varier. Les tarifs concurrents peuvent changer.',
     fair: 'Rezi et Teal proposent aussi des options gratuites. Les périodes de facturation plus longues ou les promotions peuvent réduire le prix effectif. Nos offres Plus ($20) et Pro ($28) sont également inférieures à ces offres précises à $29, sans prétendre être l’outil le moins cher ni proposer un usage illimité équivalent.',
     choiceTitle: 'Quelle approche convient à votre candidature ?',
-    choice: 'Choisissez un espace de rédaction ciblé pour rédiger et améliorer une lettre ou un e-mail. Envisagez une suite professionnelle plus large si vous avez aussi besoin de créer un CV, suivre vos candidatures ou faire réviser votre CV par un expert. Comparez les fonctions que vous utiliserez réellement, au-delà du prix affiché.',
+    choice: "Choisissez un espace dédié aux lettres de motivation pour rédiger et relire une candidature. Une suite plus large peut convenir si vous avez aussi besoin d’un CV et d’un suivi des candidatures.",
     featuresTitle: 'Découvrir les fonctions de rédaction', start: 'Ouvrir l’espace de rédaction',
   },
   nl: {
@@ -53,7 +53,7 @@ export const compareTranslations: Partial<Record<Locale, CompareCopy>> = {
     checked: 'Officiële bronnen gecontroleerd op 12 oktober 2026. Gepubliceerde prijzen in USD; belastingen, wisselkoersen en acties kunnen verschillen. Prijzen van concurrenten kunnen wijzigen.',
     fair: 'Rezi en Teal hebben ook gratis opties. Langere factureringsperioden en acties kunnen de effectieve prijs verlagen. Onze Plus ($20) en Pro ($28) liggen ook onder deze specifieke abonnementen van $29, maar we beweren niet de goedkoopste tool te zijn of gelijkwaardig onbeperkt gebruik te bieden.',
     choiceTitle: 'Welke aanpak past bij je sollicitatie?',
-    choice: 'Kies een gerichte schrijfwerkruimte als je vooral een brief of e-mail wilt opstellen en verbeteren. Overweeg een breder carrièrepakket als je ook een cv-maker, sollicitatiebeheer of deskundige cv-beoordeling nodig hebt. Vergelijk de functies die je echt gebruikt, naast de prijs.',
+    choice: "Kies een werkplek voor sollicitatiebrieven als je een gerichte brief wilt schrijven en verbeteren. Een breder carrièreplatform past beter als je ook een cv-maker of sollicitatietracker nodig hebt.",
     featuresTitle: 'Bekijk de schrijffuncties', start: 'Open de schrijfwerkruimte',
   },
   pt: {
@@ -68,7 +68,7 @@ export const compareTranslations: Partial<Record<Locale, CompareCopy>> = {
     checked: 'Fontes oficiais consultadas em 12 de outubro de 2026. Preços publicados em USD; impostos, conversão de moeda e promoções podem variar. Os preços dos concorrentes podem mudar.',
     fair: 'Rezi e Teal também oferecem opções gratuitas. Períodos de cobrança mais longos e promoções podem reduzir o preço efetivo. Nossos planos Plus ($20) e Pro ($28) também ficam abaixo desses planos específicos de $29, mas não afirmamos ser a ferramenta mais barata nem oferecer uso ilimitado equivalente.',
     choiceTitle: 'Qual abordagem combina com sua candidatura?',
-    choice: 'Escolha um espaço focado na escrita se sua tarefa principal é redigir e melhorar uma carta ou um e-mail. Considere um conjunto mais amplo de ferramentas de carreira se também precisar criar um currículo, acompanhar candidaturas ou receber avaliações de especialistas. Compare os recursos que realmente usará, além do preço.',
+    choice: "Escolha um espaço para cartas de apresentação se quiser redigir e revisar uma candidatura. Uma plataforma mais ampla pode servir melhor se você também precisa criar currículo ou acompanhar vagas.",
     featuresTitle: 'Conheça os recursos de escrita', start: 'Abrir o espaço de escrita',
   },
   ar: {
@@ -83,7 +83,7 @@ export const compareTranslations: Partial<Record<Locale, CompareCopy>> = {
     checked: 'تمت مراجعة المصادر الرسمية في 12 أكتوبر 2026. الأسعار المنشورة بالدولار الأمريكي؛ قد تختلف الضرائب وتحويل العملات والعروض الترويجية. وقد تتغير أسعار المنافسين.',
     fair: 'تقدم Rezi وTeal خيارات مجانية أيضًا. قد تقل التكلفة الفعلية مع فترات الفوترة الأطول أو العروض. خطتا Plus ($20) وPro ($28) لدينا أقل أيضًا من هاتين الخطتين المحددتين بسعر $29، لكننا لا ندّعي أننا الأداة الأرخص أو أننا نقدم استخدامًا غير محدود مماثلًا.',
     choiceTitle: 'أي نهج يناسب طلبك؟',
-    choice: 'اختر مساحة كتابة متخصصة إذا كان هدفك الأساسي صياغة خطاب أو بريد وتحسينه. وفكّر في مجموعة أدوات مهنية أوسع إذا كنت تحتاج أيضًا إلى إنشاء سيرة ذاتية أو تتبع الطلبات أو مراجعات الخبراء. قارن المزايا التي ستستخدمها فعلًا، إلى جانب السعر.',
+    choice: "اختر مساحة مخصصة لخطابات التقديم إذا أردت كتابة طلب وظيفة ومراجعته. وقد تناسبك منصة مهنية أوسع إذا كنت تحتاج أيضًا إلى إنشاء سيرة ذاتية أو تتبع الطلبات.",
     featuresTitle: 'استكشف مزايا الكتابة', start: 'افتح مساحة الكتابة',
   },
 };
