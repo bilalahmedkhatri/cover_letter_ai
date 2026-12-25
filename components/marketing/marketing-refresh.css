@@ -1,6 +1,7 @@
 /* Only explicitly selected public marketing routes receive the new palette. */
 .marketing-refresh,.marketing-menu{--color-background:237 240 238;--color-card:237 240 238;--color-card-secondary:228 235 230;--color-text-primary:32 42 35;--color-text-secondary:92 111 99;--color-text-muted:112 132 119;--color-border:211 223 214;--color-input-bg:247 249 247;--color-input-placeholder:112 132 119;--color-button-secondary-bg:237 240 238;--color-button-secondary-hover-bg:225 234 228;--color-header-bg:237 240 238;--color-accent:28 111 64;color-scheme:light;background:#edf0ee;color:#202a23;font-family:Arial,Helvetica,sans-serif}
-.marketing-refresh .site-header{background:#edf0eef2;box-shadow:0 3px 15px #adbbaf15;border-bottom:1px solid #d7e0d9}
+/* .marketing-refresh .site-header{background:#edf0eef2;box-shadow:0 3px 15px #adbbaf15;border-bottom:1px solid #d7e0d9} */
+.marketing-refresh .site-header{background:#dfe9e2f2;box-shadow:0 3px 15px #adbbaf15;border-bottom:1px solid #d7e0d9}
 .marketing-refresh .site-header>div{max-width:1232px;height:88px}
 .marketing-refresh .header-nav{font-size:14px}
 .marketing-menu{border:1px solid #ffffffaa;box-shadow:8px 8px 18px #cdd5d0,-5px -5px 15px #ffffff;border-radius:15px}
