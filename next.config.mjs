@@ -1,6 +1,10 @@
 /** @type {import('next').NextConfig} */
 const config = {
   reactStrictMode: true,
+  // Optional low-concurrency local build mode; keep Vercel defaults unchanged.
+  ...(process.env.NEXT_LOCAL_BUILD_THREAD_MODE === 'true' ? {
+    experimental: { webpackBuildWorker: false, workerThreads: true, cpus: 2 },
+  } : {}),
   // Blocking metadata lets the published-post lookup return 404 before an
   // existing loading boundary commits HTTP 200. No cached publication state.
   htmlLimitedBots: /.*/,

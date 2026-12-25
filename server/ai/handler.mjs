@@ -28,7 +28,7 @@ export function createAIHandler({research=false,identity,env=process.env,generat
       requestId=request.headers.get('x-generation-id') || randomUUID();
       if (!uuid.test(requestId) || (raw.conversationId!==undefined && !uuid.test(raw.conversationId))) throw new PaymentError('Invalid conversation request.',400);
       store=storeFactory();
-      started=await store.startConversation(user,{chatId:raw.conversationId,requestId,workflow:research?'research':input.kind,input});
+      started=await store.startConversation(user,{chatId:raw.conversationId,requestId,workflow:research?'research':input.kind,input,operation});
       if (started.state==='missing') throw new PaymentError('Conversation not found.',404);
       if (started.state==='conflict') throw new PaymentError('This request ID belongs to a different request.',409);
       if (started.state==='pending') throw new PaymentError('This conversation is still generating. Open it from chat history to check its status.',409);
@@ -47,6 +47,7 @@ export function createAIHandler({research=false,identity,env=process.env,generat
       const detail=await store.conversation(user,started.chat_id);
       const history=detail.messages.filter(message=>message.status==='completed').slice(-6).map(({role,content})=>({role,content}));
       const output = await generate({operation,input,history,requestId},{env});
+      if (!output || typeof output.text!=='string' || !output.text.trim()) throw new PaymentError('No generation result.',502);
       const {title:proposedTitle,...draftOutput}=output;
       let historySaved=false;
       try { historySaved=await store.finishConversation(user,requestId,true,output); }

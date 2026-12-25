@@ -1,9 +1,11 @@
 import test, { before, after, beforeEach } from 'node:test';
 import assert from 'node:assert/strict';
 import { randomUUID } from 'node:crypto';
-import { readFile } from 'node:fs/promises';
+import { readFile, readdir } from 'node:fs/promises';
 import { PGlite } from '@electric-sql/pglite';
 import { createAccountStore } from '../server/accounts/store.mjs';
+import { createStore } from '../server/payments/store.mjs';
+import { billingPlans } from '../services/billingPlans.mjs';
 import { createAIHandler } from '../server/ai/handler.mjs';
 let db, store;
 const user = { id: 'alice' }, other = { id: 'bob' };
@@ -13,8 +15,14 @@ const start = (owner=user, requestId=randomUUID()) => store.startConversation(ow
 const limited = error => error.status===429;
 before(async()=>{
   db=new PGlite();
-  for(const name of ['202610120002_accounts','202610160001_chat_history','202610190001_conversation_titles','202610200001_generation_abuse_guards']) await db.exec(await readFile(`prisma/migrations/${name}/migration.sql`,'utf8'));
-  store=createAccountStore({},async(sql,args)=>(await db.query(sql,args)).rows);
+  for(const name of (await readdir('prisma/migrations',{withFileTypes:true})).filter(x=>x.isDirectory()).map(x=>x.name).sort()) await db.exec(await readFile(`prisma/migrations/${name}/migration.sql`,'utf8'));
+  const query=async(sql,args)=>(await db.query(sql,args)).rows;
+  store=createAccountStore({DATABASE_URL:'test-only'},query);
+  const billing=createStore({DATABASE_URL:'test-only'},query);
+  const owner=await billing.authenticatedOwner(user.id,'a'.repeat(64));
+  const order={id:'b'.repeat(64),owner,plan:'pro',price:28,credits:billingPlans.pro.credits,createdAt:Date.now(),invoiceId:'123',invoiceUrl:'https://example.com'};
+  assert.ok(await billing.createOrder(order));await billing.saveOrder(order);
+  assert.equal(await billing.settle(order,{invoice_id:'123',payment_id:'456',pay_currency:'usdt',pay_amount:'28',actually_paid:'28'}),'fulfilled');
 });
 beforeEach(async()=>db.exec('TRUNCATE app.conversations,app.generation_guards CASCADE'));
 after(async()=>db.close());

@@ -24,6 +24,7 @@ type Profile = {
 };
 type Overview = {
   profile: Profile;
+  freeRemaining: number;
   orders: {
     id: string;
     plan: string;
@@ -317,7 +318,7 @@ export default function AccountPage({
                   </>
                 ) : (
                   <p className="mt-4 text-text-secondary">
-                    {d('No active paid plan. You can use the current writing workspace and chat history.')}
+                    {d('Free')} · {new Intl.NumberFormat(locale).format(data.freeRemaining)}/{new Intl.NumberFormat(locale).format(5)} {d('weekly standard credits')}. {d('Resets every Monday at 00:00 UTC.')}
                   </p>
                 )}
                 <Button asChild variant="outline" className="mt-5">

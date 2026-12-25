@@ -1,28 +1,9 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { registerHooks } from 'node:module';
-import { readFileSync, existsSync } from 'node:fs';
-import { extname } from 'node:path';
-import { fileURLToPath } from 'node:url';
-import ts from 'typescript';
+import { registerServerModules } from './test-server-modules.mjs';
 
 // Load the existing TS copy helpers in Node without involving Next or a provider.
-const hooks = registerHooks({
-  resolve(specifier, context, next) {
-    if (specifier.startsWith('.') && !extname(specifier)) {
-      const candidate = new URL(specifier + '.ts', context.parentURL);
-      if (existsSync(candidate)) return next(candidate.href, context);
-    }
-    return next(specifier, context);
-  },
-  load(url, context, next) {
-    if (url.startsWith('file:') && url.endsWith('.ts')) return {
-      format: 'module', shortCircuit: true,
-      source: ts.transpileModule(readFileSync(fileURLToPath(url), 'utf8'), { compilerOptions: { module: ts.ModuleKind.ESNext, target: ts.ScriptTarget.ES2022 } }).outputText,
-    };
-    return next(url, context);
-  },
-});
+const hooks = registerServerModules();
 const { getLocaleData, getPageCopy } = await import('../services/locale-data.ts');
 const { translations } = await import('../services/translations.ts');
 const { pricingCopy } = await import('../services/pricingCopy.ts');

@@ -1,6 +1,6 @@
 'use client';
 import { Input } from "../ui/input";
-import React, { useState, useEffect, useRef } from "react";
+import React, { useState, useEffect, useRef, useCallback, useTransition } from "react";
 import { getAuthClient, authConfigured } from "../../services/authClient";
 import { useAccount } from "../../contexts/AccountContext";
 import { useLocale } from "../../contexts/LocaleContext";
@@ -9,7 +9,7 @@ import { Button } from "../ui/button";
 import { useRouter } from "next/navigation";
 import { submitAuthStep } from "../../services/authFlow.mjs";
 import { Spinner } from '../ui/spinner';
-import { authUiCopy } from './authUiCopy';
+import { authUiCopy, authRetryCopy } from './authUiCopy';
 
 export default function ReviewLoginForm({ initialMode = "login" }: { initialMode?: "login" | "signup" | "reset" }) {
   const router = useRouter();
@@ -19,7 +19,6 @@ export default function ReviewLoginForm({ initialMode = "login" }: { initialMode
 
   const [mode, setMode] = useState<"login" | "signup" | "reset">(initialMode);
   const [ready, setReady] = useState(false);
-  useEffect(() => setReady(true), []);
   const [busy, setBusy] = useState(false);
   const [message, setMessage] = useState("");
   const [email, setEmail] = useState("");
@@ -29,27 +28,32 @@ export default function ReviewLoginForm({ initialMode = "login" }: { initialMode
   const [codeSent, setCodeSent] = useState(false);
   const [resetToken, setResetToken] = useState<string | null>(null);
   const submitting = useRef(false);
+  const [confirmedSession, setConfirmedSession] = useState(false);
+  const redirectRequested = useRef(false);
+  const [attempted, setAttempted] = useState(false);
+  const [opening, startOpening] = useTransition();
   useEffect(() => {
     const url = new URL(window.location.href);
-    const token = url.searchParams.get('token');
-    if (token) {
-      setResetToken(token);
-
-    }
+    setResetToken(url.searchParams.get('token'));
+    setReady(true);
   }, []);
+  const openDashboard = useCallback(() => {
+    redirectRequested.current = true;
+    setAttempted(true);
+    // Re-read the current login page using the newly issued session cookie.
+    // Its server-side identity check redirects to the dashboard. Do not race
+    // a client-side replace against refresh or reuse a pre-login route payload.
+    startOpening(() => router.refresh());
+  }, [router]);
+  const shouldOpen = ready && !busy && !resetToken && (confirmedSession || (mode === 'login' && !!user));
   useEffect(() => {
-    if (ready && user && !resetToken && mode === 'login')
-      router.replace(localizedPath(locale, '/dashboard'));
-  }, [ready, user, resetToken, mode, locale, router]);
+    if (shouldOpen && !redirectRequested.current) openDashboard();
+  }, [shouldOpen, openDashboard]);
   const changeMode = (next: "login" | "signup" | "reset") => {
     setMode(next); setPassword(''); setOtp(''); setCodeSent(false);
     setResetToken(null); setMessage('');
   };
   const unavailable=ready && typeof window!=='undefined' && new URLSearchParams(window.location.search).get('unavailable')==='1';
-  const go = () => {
-    router.replace(localizedPath(locale, "/dashboard"));
-    router.refresh();
-  };
   async function submit(e: React.FormEvent) {
     e.preventDefault();
     const confirmation = new FormData(e.currentTarget as HTMLFormElement).get('confirmPassword');
@@ -91,7 +95,7 @@ export default function ReviewLoginForm({ initialMode = "login" }: { initialMode
         setPassword('');
         if (!session.error && session.data?.user) {
           await refresh();
-          go();
+          setConfirmedSession(true);
         } else {
           setMode('login');
           setMessage(copy.verify);
@@ -107,7 +111,12 @@ export default function ReviewLoginForm({ initialMode = "login" }: { initialMode
   return <section className="nl-login-layout" lang={locale} dir={locale==='ar'?'rtl':'ltr'}>
     <div className="nl-login-intro"><p className="nl-tag">{copy.tag}</p><h1 className="nl-login-title">{copy.title}</h1><p className="mt-6 leading-8 text-text-secondary">{copy.intro}</p><ul className="mt-8 space-y-4 text-text-secondary">{copy.benefits.map(benefit=><li key={benefit}>{benefit}</li>)}</ul></div>
     <div className="nl-card nl-login-card">
-      {user && !resetToken && mode==='login' ? <Spinner label={copy.opening}/> : <>
+      {shouldOpen ? <div className="flex flex-col items-center gap-4 text-center">
+        {!attempted || opening ? <><Spinner label={copy.opening}/><p>{copy.opening}</p></> : <>
+          <p role="status">{copy.unavailable}</p>
+          <Button type="button" onClick={openDashboard}>{authRetryCopy[locale]}</Button>
+        </>}
+      </div> : <>
         <h2 className="text-2xl font-semibold">{resetToken?copy.newPassword:mode==='signup'?copy.signupTitle:mode==='reset'?copy.resetTitle:copy.welcome}</h2>
         <form onSubmit={submit} className="mt-7 space-y-5">
           {mode==='signup' && !resetToken && <label className="block text-sm">{copy.name}<Input required maxLength={120} autoComplete="name" value={name} onChange={e=>setName(e.target.value)} className="mt-2 w-full rounded-lg border border-border bg-background p-3"/></label>}

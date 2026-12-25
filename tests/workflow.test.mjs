@@ -37,7 +37,8 @@ test('composer accepts identity in the brief and keeps image bytes out of prompt
  for(const images of [null,{},[...Array(4)].map(()=>image),[{...image,mimeType:'image/svg+xml'}],[{...image,data:'bad base64'}],[{...image,data:'a'.repeat(700004)}]])assert.throws(()=>validateGeneration({...valid,images}));
  assert.deepEqual(validateGeneration(valid).images,[]);
 });
-test('a URL or pasted requirements can independently provide the opportunity',()=>{
- assert.equal(validateGeneration({...valid,description:'',url:'https://example.com/jobs/role'}).url,'https://example.com/jobs/role');
+test('cover letters require a brief; URLs remain optional unvisited references',()=>{
+ assert.throws(()=>validateGeneration({...valid,description:'',url:'https://example.com/jobs/role'}),/URL alone is not read/);
+ assert.equal(validateGeneration({...valid,url:'https://example.com/jobs/role'}).url,'https://example.com/jobs/role');
  assert.equal(validateGeneration(valid).description,valid.description);
 });

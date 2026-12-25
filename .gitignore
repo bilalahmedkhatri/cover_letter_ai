@@ -56,3 +56,6 @@ Desktop.ini
 /.next/
 /public/pdf.worker.min.mjs
 /tests/*
+!/tests/metered-api.test.mjs
+!/tests/test-server-modules.mjs
+!/tests/offline-network.mjs

@@ -9,7 +9,7 @@ export async function runMeteredGeneration({ store, owner, requestId, operation,
   const settle = success => free ? store.settleFreeGeneration(owner, requestId, success, now()) : store.settleGeneration(owner, requestId, success, now());
   const reservation = free ? await store.reserveFreeGeneration(owner, requestId, now()) : await store.reserveGeneration(owner, requestId, operation, now());
   if (reservation !== 'created') {
-    if (free && reservation === 'exhausted') throw new PaymentError('Your 3 free daily generations have been used. Try again after midnight UTC.', 429);
+    if (free && reservation === 'exhausted') throw new PaymentError('Your 5 free weekly standard generations have been used. Try again Monday at 00:00 UTC.', 429);
     if (reservation === 'exhausted' || reservation === 'expired') throw new PaymentError('Your plan allowance is unavailable.', 402);
     throw new PaymentError('Generation request already exists or cannot be reserved.', 409);
   }

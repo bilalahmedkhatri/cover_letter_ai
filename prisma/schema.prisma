@@ -87,6 +87,7 @@ model Customer {
   allocations UsageAllocation[]
   reservations GenerationReservation[]
     freeDailyUsage FreeDailyUsage[]
+  freeWeeklyUsage FreeWeeklyUsage[]
   ledger      CreditLedger[]
   @@id([environment, id])
   @@unique([environment, authUserId])
@@ -275,5 +276,31 @@ model FreeGenerationReservation {
   @@id([environment, id])
   @@index([environment, customerId, day, createdAt], map: "free_generation_reservations_customer")
   @@map("free_generation_reservations")
+  @@schema("billing")
+}
+
+model FreeWeeklyUsage {
+  environment String
+  customerId String @map("customer_id")
+  weekStart DateTime @map("week_start") @db.Date
+  used Int @default(0)
+  customer Customer @relation(fields: [environment, customerId], references: [environment, id])
+  reservations FreeWeeklyReservation[]
+  @@id([environment, customerId, weekStart])
+  @@map("free_weekly_usage")
+  @@schema("billing")
+}
+
+model FreeWeeklyReservation {
+  environment String
+  id String
+  customerId String @map("customer_id")
+  weekStart DateTime @map("week_start") @db.Date
+  status String @default("reserved")
+  createdAt DateTime @default(now()) @map("created_at") @db.Timestamptz
+  settledAt DateTime? @map("settled_at") @db.Timestamptz
+  quota FreeWeeklyUsage @relation(fields: [environment, customerId, weekStart], references: [environment, customerId, weekStart])
+  @@id([environment, id])
+  @@map("free_weekly_reservations")
   @@schema("billing")
 }

@@ -30,6 +30,7 @@ header.site-header.header-winter {
   text-align: center;
 }
 .site-header.header-winter .header-offer svg { width: 14px; height: 14px; flex-shrink: 0; }
+.site-header.header-winter[data-compact="true"] .header-offer { display: none; }
 
 .site-header.header-winter[data-compact="true"] > .header-bar { height: 55px; }
 .site-header.header-winter .brand { color: #f8fafc; }

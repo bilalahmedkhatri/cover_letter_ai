@@ -1,14 +1,14 @@
 import test,{before,after} from 'node:test';
 import assert from 'node:assert/strict';
 import {randomUUID} from 'node:crypto';
-import {readFile} from 'node:fs/promises';
+import {readFile,readdir} from 'node:fs/promises';
 import {PGlite} from '@electric-sql/pglite';
 import {createAccountStore} from '../server/accounts/store.mjs';
 import {createAccountHandlers} from '../server/accounts/handlers.mjs';
 import {createAIHandler} from '../server/ai/handler.mjs';
 import {generateWithCoverLetterReview} from '../server/ai/cover-letter-review.mjs';
 let db,store;
-before(async()=>{db=new PGlite();for(const name of ['202610120002_accounts','202610160001_chat_history','202610160002_remove_saved_drafts','202610190001_conversation_titles','202610200001_generation_abuse_guards'])await db.exec(await readFile(`prisma/migrations/${name}/migration.sql`,'utf8'));store=createAccountStore({},async(text,params)=>(await db.query(text,params)).rows);});
+before(async()=>{db=new PGlite();for(const name of (await readdir('prisma/migrations',{withFileTypes:true})).filter(x=>x.isDirectory()).map(x=>x.name).sort())await db.exec(await readFile(`prisma/migrations/${name}/migration.sql`,'utf8'));store=createAccountStore({},async(text,params)=>(await db.query(text,params)).rows);});
 after(async()=>db.close());
 const user=()=>({id:randomUUID()});
 const input={kind:'cover-letter',name:'Alex',recipient:'Hiring team',description:'Write a letter from my verified web development experience.',resumeText:'',skills:'',experience:'',language:'English',url:'',tone:'Professional',length:'short'};

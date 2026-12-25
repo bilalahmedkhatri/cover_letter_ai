@@ -7,8 +7,9 @@ import { config } from 'dotenv';
 import { readCases, resultColumns, csvLine, evaluateCase } from '../evals/cover-letter/dataset.mjs';
 
 const root=fileURLToPath(new URL('../',import.meta.url));
+export async function runEvaluationCli(args=process.argv.slice(2),io=console) {
 try {
-  const {values}=parseArgs({options:{live:{type:'boolean'},cases:{type:'string'},case:{type:'string'},language:{type:'string'},limit:{type:'string'},repeat:{type:'string'},label:{type:'string'},output:{type:'string'}}});
+  const {values}=parseArgs({args,options:{live:{type:'boolean'},cases:{type:'string'},case:{type:'string'},language:{type:'string'},limit:{type:'string'},repeat:{type:'string'},label:{type:'string'},output:{type:'string'}}});
   const positive=(key,fallback)=>{
     const n=Number(values[key]??fallback);
     if(!Number.isSafeInteger(n)||n<1||n>1000)throw new Error(`--${key} must be an integer from 1 to 1000.`);
@@ -21,8 +22,8 @@ try {
   if(values.limit)cases=cases.slice(0,positive('limit',1));
   const repetitions=positive('repeat',1);
   if(!cases.length)throw new Error('No cases match the selected filters.');
-  console.log(`Validated ${total} cases. Selected ${cases.length} × ${repetitions} repetitions; up to ${cases.length*repetitions*3} gateway requests (backend fallbacks may add calls).`);
-  if(!values.live)console.log('Validation only: no model calls. Add --live to generate results.');
+  io.log(`Validated ${total} cases. Selected ${cases.length} × ${repetitions} repetitions; up to ${cases.length*repetitions*3} gateway requests (backend fallbacks may add calls).`);
+  if(!values.live)io.log('Validation only: no model calls. Add --live to generate results.');
   else {
     // Operator-only offline evaluation. No app user identity, quota, billing or history writes.
     config({path:resolve(root,'.env.local'),quiet:true});
@@ -38,9 +39,12 @@ try {
       const record=await evaluateCase(test,{runId,repetition,label:values.label});
       await appendFile(output,csvLine(resultColumns.map(key=>record[key])),'utf8');
       if(record.status==='error')failures++;
-      console.log(`${test.row.case_id} [${repetition}/${repetitions}]: ${record.status}; ${record.duration_ms} ms`);
+      io.log(`${test.row.case_id} [${repetition}/${repetitions}]: ${record.status}; ${record.duration_ms} ms`);
     }
-    console.log(`Results: ${output}. Human scores are blank; generated is not a quality pass.`);
-    if(failures)process.exitCode=1;
+    io.log(`Results: ${output}. Human scores are blank; generated is not a quality pass.`);
+    if(failures)return 1;
   }
-}catch(error){console.error(error.message);process.exitCode=1;}
+  return 0;
+}catch(error){io.error(error.message);return 1;}
+}
+if(process.argv[1] && fileURLToPath(import.meta.url)===resolve(process.argv[1])) process.exitCode=await runEvaluationCli();

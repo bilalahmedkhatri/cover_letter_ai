@@ -1,8 +1,10 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import sitemap from '../app/sitemap.ts';
-import { blogPosts } from '../services/blogContent.mjs';
-import { resolveRoute, localizedPath, localeCodes, publicPages, siteOrigin, dashboardPages } from '../services/routing.ts';
+import { registerServerModules, publishedPosts } from './test-server-modules.mjs';
+const hooks=registerServerModules();
+const {default:sitemap}=await import('../app/sitemap.ts');
+const {resolveRoute,localizedPath,localeCodes,publicPages,siteOrigin,dashboardPages}=await import('../services/routing.ts');
+hooks.deregister();
 
 test('legacy URLs always resolve to English and are idempotent', () => {
   for (const page of publicPages) {
@@ -30,36 +32,36 @@ test('unknown URLs and missing assets never become valid localized pages', () =>
     assert.equal(route.path, path);
   }
 });
-test('all dashboard routes including research preserve locale and stay out of the sitemap',()=>{
- const urls=new Set(sitemap().map(entry=>entry.url));
+test('all dashboard routes including research preserve locale and stay out of the sitemap',async()=>{
+ const urls=new Set((await sitemap()).map(entry=>entry.url));
  for(const locale of localeCodes)for(const page of dashboardPages){
   const path=localizedPath(locale,page);assert.equal(resolveRoute(path).page,page);assert.ok(!urls.has(siteOrigin+path));
  }
 });
 
-test('published blog articles keep their locale and unknown slugs remain missing', () => {
+test('blog route shape preserves locale; publication membership is enforced server-side', () => {
   for (const locale of localeCodes) {
-    for (const post of blogPosts) {
+    for (const post of publishedPosts) {
       const page = `/blog/${post.slug}`;
       const path = localizedPath(locale, page);
       assert.deepEqual(resolveRoute(path), { locale, page, path });
     }
     const missing = `/${locale}/blog/unpublished-article`;
-    assert.equal(resolveRoute(missing).page, '/404');
+    assert.equal(resolveRoute(missing).page, '/blog/unpublished-article');
     assert.equal(resolveRoute(missing).path, missing);
   }
 });
 
-test('the sitemap contains exactly the canonical public language URLs', () => {
-  const entries=sitemap();
+test('the sitemap contains exactly the canonical public language URLs and published blog records', async () => {
+  const entries=await sitemap();
   const urls=entries.map(entry=>entry.url);
-  const expected = [...publicPages.map(page=>siteOrigin+localizedPath('en',page)),...['/','/about','/blog','/privacy','/pricing','/features','/guides','/compare'].map(page=>siteOrigin+localizedPath('ru',page)),...['es','fr','nl','pt','ar'].flatMap(locale=>['/','/about','/blog','/privacy'].map(page=>siteOrigin+localizedPath(locale,page))),...blogPosts.map(post=>siteOrigin+localizedPath('en',`/blog/${post.slug}`))];
+  const expected = [...localeCodes.flatMap(locale=>publicPages.filter(page=>locale==='en'||(!['/terms','/guest-post'].includes(page)&&(!['/pricing','/features'].includes(page)||locale==='ru'))).map(page=>siteOrigin+localizedPath(locale,page))),...publishedPosts.map(post=>siteOrigin+localizedPath(post.locale,`/blog/${encodeURIComponent(post.slug)}`))];
   assert.equal(new Set(urls).size, urls.length);
   assert.deepEqual(urls.slice().sort(), expected.sort());
   for (const url of urls) {
     assert.equal(resolveRoute(new URL(url).pathname).path, new URL(url).pathname);
   }
-  assert.ok(entries.every(entry=>!entry.lastModified), 'Do not publish guessed last-modification dates');
+  assert.deepEqual(entries.filter(entry=>entry.lastModified).map(entry=>entry.lastModified),publishedPosts.map(post=>post.updatedAt),'Only published records provide verified modification dates');
 });
 
 test('each workflow has a separate private result page, while unknown results stay missing',()=>{

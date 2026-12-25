@@ -14,6 +14,7 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
 - Keep `BILLING_ENABLE_CHECKOUT=false` until server-side paid entitlement and credit/quota enforcement are integrated with generation and verified end to end.
 - Before enabling payments, verify signed webhooks, duplicate-payment protection, allowance reservation/settlement, failure recovery and account ownership. Preserve existing plan names/prices; do not enable paid checkout as part of unrelated launch fixes.
 - Local configuration and migration files do not prove production readiness. Confirm the intended Vercel project/environment and database before deployment or migrations, and report production checks separately from local source changes.
+- Free users have five standard generations per calendar week (Monday 00:00 UTC reset). Apply `202612250001_metered_chat_generation` before deploying the updated handler. Generation reservations and history claims settle atomically; active paid accounts use their purchased weights instead of free credits. Explicit failures release holds; uncertain completions remain reserved for reconciliation. Never allow checkout state or chat deletion to bypass metering.
 
 ## Product release and sidebar conventions
 

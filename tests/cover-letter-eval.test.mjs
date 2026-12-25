@@ -1,8 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
-import { spawnSync } from 'node:child_process';
-import { fileURLToPath } from 'node:url';
+import { runEvaluationCli } from '../scripts/eval-cover-letter.mjs';
 import { readCases, caseColumns, resultColumns, csvLine, evaluateCase } from '../evals/cover-letter/dataset.mjs';
 import { coverLetterLanguages } from '../services/coverLetter.mjs';
 
@@ -80,12 +79,11 @@ test('one repair is captured with initial/final wording, and review outages neve
   assert.ok(!JSON.stringify(failure).includes('SECRET'));
 });
 
-test('CLI defaults to offline validation and rejects invalid filters/options',()=>{
-  const script=new URL('../scripts/eval-cover-letter.mjs',import.meta.url);
-  const run=args=>spawnSync(process.execPath,[fileURLToPath(script),...args],{encoding:'utf8'});
-  const valid=run(['--language','French','--limit','2','--repeat','3']);
+test('CLI defaults to offline validation and rejects invalid filters/options',async()=>{
+  const run=async args=>{const logs=[],errors=[];const status=await runEvaluationCli(args,{log:value=>logs.push(value),error:value=>errors.push(value)});return {status,stdout:logs.join('\n'),stderr:errors.join('\n')};};
+  const valid=await run(['--language','French','--limit','2','--repeat','3']);
   assert.equal(valid.status,0,valid.stderr);
   assert.match(valid.stdout,/Selected 2 × 3/);
   assert.match(valid.stdout,/no model calls/);
-  for(const args of [['--case','missing'],['--repeat','0'],['--language','German'],['--typo']])assert.equal(run(args).status,1);
+  for(const args of [['--case','missing'],['--repeat','0'],['--language','German'],['--typo']])assert.equal((await run(args)).status,1);
 });

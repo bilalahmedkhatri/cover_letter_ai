@@ -1,4 +1,6 @@
-# Plan usage — 12 October 2026
+# Plan usage - 25 December 2026
+
+Free accounts receive five standard generations per calendar week, resetting Monday at 00:00 UTC. Failed attempts release a reservation; successful attempts consume one. An interrupted/uncertain completion remains held for the week to avoid double delivery. Active paid plans use their purchased allowance instead of the free quota; when paid access expires, the account can use its remaining free allowance for the week. Premium and research require paid entitlement (unreleased workflows also require developer access).
 
 Prices stay unchanged. Standard, premium and research maxima are alternative uses of one shared allowance. Research limits remain unchanged. Pro's stated limits are final; do not multiply them by another 10%.
 
@@ -22,7 +24,7 @@ Every paid order snapshots its budget and consumption weights. Different-plan re
 
 `billing.reserve_generation` atomically holds usage before a server AI request; concurrent requests cannot exceed the remaining balance. `billing.settle_generation` records completion or restores failed-request usage exactly once. Late releases cannot revive expired allocations. Duplicate request IDs cannot execute a provider call twice. Interrupted or uncertain requests remain held for reconciliation rather than automatically granting free retries.
 
-`server/ai/metered-generation.mjs` provides server orchestration. **The existing client AI generator is not yet connected to this path.** Authentication, server provider integrations and token/cost accounting remain required before paid launch. No client endpoint is allowed to declare that a paid AI operation succeeded or to grant itself usage. Checkout remains disabled.
+The authenticated generation handler uses `app.start_metered_chat_generation` and `app.finish_metered_chat_generation` to reserve and settle usage atomically with the existing history and abuse guards. Review/repair calls are part of one user generation, not separate charges. The dashboard receives the server-calculated free balance or paid internal credit balance. No client endpoint is allowed to declare that a paid AI operation succeeded or grant itself usage. Checkout remains disabled. Apply migration `202612250001_metered_chat_generation` to the confirmed database before deploying this code; local tests do not verify production payment or provider availability.
 
 Both Prisma migrations were applied to Neon production after verification on a temporary clone. Database tests cover all nine plan/operation maxima, concurrent reservations, mixed use, expiry, provider failure, uncertain settlement and different-plan renewals.
 

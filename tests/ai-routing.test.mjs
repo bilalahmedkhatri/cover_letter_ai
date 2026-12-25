@@ -9,7 +9,7 @@ const research={url:'https://example.edu/programme',programme:'Computing',questi
 const request=(input,origin='https://app.example')=>new Request('https://app.example/api/generate',{method:'POST',headers:{'Content-Type':'application/json',origin},body:JSON.stringify(input)});
 const fakeHistory=()=>({startConversation:async()=>({state:'created',chat_id:'11111111-1111-4111-8111-111111111111',message_id:'22222222-2222-4222-8222-222222222222'}),conversation:async()=>({messages:[]}),finishConversation:async()=>true});
 const answer=()=>Response.json({answer:'A finished draft',sources:[{url:'https://example.edu/programme',title:'Programme'},{url:'javascript:alert(1)'},{url:'https://secret:password@example.edu'}],routing:{model_used:'gateway-model'}});
-test('authenticated writing and research use one gateway with persisted history and no billing or quota dependency',async()=>{
+test('authenticated writing and research use one gateway with persisted history through the server store',async()=>{
  for(const researchEndpoint of [false,true]){
   const calls=[];const handler=createAIHandler({research:researchEndpoint,identity:async()=>({id:'real-user'}),env,
    generate:async(job,options)=>{calls.push(job);return generateWithModel(job,{...options,fetchImpl:async()=>answer()});},
@@ -52,12 +52,12 @@ test('missing gateway configuration and unsafe remote HTTP URLs fail before netw
   let calls=0;await assert.rejects(generateWithModel({operation:'standard',input:writing},{env:config,fetchImpl:async()=>{calls++;return answer();}}));assert.equal(calls,0);
  }
 });
-test('sign-in, same-origin and input validation remain enforced without subscription restrictions',async()=>{
+test('sign-in, same-origin and input validation run before allowance reservation',async()=>{
  const handler=(identity)=>createAIHandler({identity:async()=>identity,env,generate:async()=>{throw new Error('Must not generate');}});
  assert.equal((await handler(null)(request(writing))).status,401);assert.equal((await handler({id:'user'})(request(writing,'https://evil.example'))).status,403);
  for(const input of [{...writing,kind:'__proto__'},{...writing,language:'Fake'},{...writing,url:'javascript:alert(1)'}])assert.equal((await handler({id:'user'})(request(input))).status,400);
 });
-test('premium and research no longer need paid access and failures do not contact billing',async()=>{
+test('premium and research proceed when the server store approves the reservation',async()=>{
  for(const [input,isResearch] of [[{...writing,operation:'premium'},false],[research,true]]){
   const handler=createAIHandler({research:isResearch,identity:async()=>({id:'free-user'}),env,generate:async()=>({text:'Result',sources:[]}),storeFactory:fakeHistory});assert.equal((await handler(request(input))).status,200);
  }

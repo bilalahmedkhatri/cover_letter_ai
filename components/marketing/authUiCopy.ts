@@ -1,5 +1,10 @@
 import type { Locale } from '../../types';
 
+export const authRetryCopy: Record<Locale, string> = {
+  en: 'Retry', es: 'Reintentar', fr: 'Réessayer', ru: 'Повторить',
+  nl: 'Opnieuw proberen', pt: 'Tentar novamente', ar: 'إعادة المحاولة',
+};
+
 const en={tag:'Your writing account',title:'Your letters. All in one place.',intro:'Open your cover letter history, reuse your background and continue from another device. View your plan and payment history.',benefits:['Editable job cover letters','Profile, language and writing preferences','Chat history and payment history'],welcome:'Welcome back',signupTitle:'Create your account',resetTitle:'Reset your password',newPassword:'Set a new password',name:'Name',email:'Email',code:'Email verification code',password:'Password',confirm:'Confirm password',consent:'By creating an account, you accept our ',terms:'terms',and:' and ',privacy:'privacy policy',signin:'Sign in',signup:'Create account',send:'Send reset code',save:'Save password',wait:'Please wait…',back:'Back to sign in',resend:'Request a new code',existing:'Already have an account?',create:'Create an account',forgot:'Forgot password?',opening:'Opening dashboard…',mismatch:'Passwords must match.',notConfigured:'Sign-in is not configured yet.',configuration:'Sign-in will be available once account configuration is deployed.',codeSent:'If an account exists, a reset code will be emailed to you.',changed:'Password changed. Sign in again.',verify:'Check your inbox for any verification instructions, then sign in.',resetError:'Unable to complete the reset. Check your code or request a new one and try again.',signupError:'Unable to complete registration. Try signing in or resetting your password.',loginError:'Unable to sign in. Check your details and try again.',unavailable:'Sign-in is temporarily unavailable. Please try again later.'};
 type Copy=typeof en;
 export const authUiCopy:Record<Locale,Copy>={en,

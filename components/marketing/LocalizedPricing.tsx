@@ -13,6 +13,15 @@ const other={
   pt:{heading:'Planos para as suas próximas candidaturas.',intro:'Escolha o apoio necessário para escrever cartas de apresentação. Confira a disponibilidade na sua conta antes de comprar.',audiences:['Para uma lista curta de candidaturas.','Para uma procura ativa de emprego.','Para muitas candidaturas.'],standard:'cartas padrão',premium:'cartas premium',upTo:'Até',or:'ou',wallet:'As cartas padrão e premium usam o mesmo limite. Os máximos apresentados são alternativas e não se somam.',statusTitle:'O seu plano',faq:'Antes de escolher',days:'dias',questions:[['Posso comprar aqui?','Não. Confira a disponibilidade na sua conta. Esta página não processa pagamentos.'],['Os limites somam-se?','Não. As cartas padrão e premium partilham o mesmo limite.'],['Há garantia de emprego?','Não. Os planos oferecem rascunhos, sem garantir entrevistas ou ofertas.']]},
   ar:{heading:'خطط لطلبات العمل القادمة.',intro:'اختر مقدار المساعدة في كتابة رسائل التغطية. تحقق من التوفر في حسابك قبل الشراء.',audiences:['لقائمة قصيرة من الطلبات.','للبحث النشط عن عمل.','لعدد كبير من الطلبات.'],standard:'رسالة عادية',premium:'رسالة مميزة',upTo:'حتى',or:'أو',wallet:'تستخدم الرسائل العادية والمميزة الحد نفسه في الخطة. الحدود القصوى بدائل ولا تُجمع معًا.',statusTitle:'خطتك',faq:'قبل اختيار الخطة',days:'يومًا',questions:[['هل يمكنني الشراء هنا؟','لا. تحقق من التوفر في حسابك. لا تعالج هذه الصفحة المدفوعات.'],['هل تُجمع الحدود؟','لا. تشترك الرسائل العادية والمميزة في الحد نفسه.'],['هل الوظيفة مضمونة؟','لا. توفر الخطط مسودات، ولا تضمن مقابلة أو عرض عمل.']]},
 };
+const freeAllowance: Record<Locale, string> = {
+  en:'Free accounts include 5 standard generations per week, resetting every Monday at 00:00 UTC.',
+  ru:'Бесплатный аккаунт включает 5 стандартных генераций в неделю. Лимит обновляется каждый понедельник в 00:00 UTC.',
+  es:'Las cuentas gratuitas incluyen 5 generaciones estándar por semana. El límite se restablece cada lunes a las 00:00 UTC.',
+  fr:'Les comptes gratuits incluent 5 générations standard par semaine. Le quota se renouvelle chaque lundi à 00:00 UTC.',
+  pt:'As contas gratuitas incluem 5 gerações padrão por semana. O limite é renovado toda segunda-feira às 00:00 UTC.',
+  nl:'Gratis accounts bevatten 5 standaardgeneraties per week. Het tegoed wordt elke maandag om 00:00 UTC vernieuwd.',
+  ar:'تتضمن الحسابات المجانية 5 عمليات إنشاء قياسية أسبوعياً. يتجدد الحد كل يوم اثنين الساعة 00:00 بالتوقيت العالمي المنسق.',
+};
 export default function LocalizedPricing({locale}:{locale:Locale}) {
   const c=pricingCopy(locale);
   const translated=locale==='en'||locale==='ru'?null:other[locale];
@@ -26,7 +35,7 @@ export default function LocalizedPricing({locale}:{locale:Locale}) {
     ['Does a plan guarantee a hiring result?','No. Plans provide writing allowances; they do not guarantee an interview or job offer.'],
   ]);
   const label=(key:'heading'|'intro'|'standard'|'premium'|'upTo'|'or'|'wallet'|'statusTitle'|'faq')=>translated?.[key]??c[key];
-  return <div className="nl" id="nl-top" lang={locale} dir={locale==='ar'?'rtl':'ltr'}><LandingMotion/><main className="mp-content"><div className="mp-hero"><h1>{label('heading')}</h1><p>{label('intro')}</p></div>
+  return <div className="nl" id="nl-top" lang={locale} dir={locale==='ar'?'rtl':'ltr'}><LandingMotion/><main className="mp-content"><div className="mp-hero"><h1>{label('heading')}</h1><p>{label('intro')}</p><p>{freeAllowance[locale]}</p></div>
     <div className="mp-plans">{Object.values(billingPlans).map((plan:any,index)=><article className={'nl-card mp-plan '+(plan.id==='plus'?'mp-plan-featured':'')} key={plan.id}><span className="mp-plan-label">{plan.name}</span><h2>${plan.price}<span> / {billingPeriodDays} {translated?.days??(locale==='ru'?'дней':'days')}</span></h2><p>{translated?.audiences[index]??c.audiences[index]}</p><ul><li>{label('upTo')} {plan.standardLetters} {label('standard')}</li><li>{label('or')} {label('upTo')} {plan.premiumLetters} {label('premium')}</li><li>{label('wallet')}</li></ul><a className="nl-btn" href={localizedPath(locale,'/account')}>{label('statusTitle')}</a></article>)}</div>
     <section className="nl-card mp-note"><h2>{translated?.faq??c.categoryUsage}</h2><p>{label('wallet')}</p></section><section className="mp-faq"><h2>{label('faq')}</h2>{questions.map(([question,answer])=><details key={question}><summary>{question}</summary><p>{answer}</p></details>)}</section>
   </main></div>;
