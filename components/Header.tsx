@@ -1,7 +1,7 @@
 import Link from "next/link";
 import React, { useEffect, useState } from "react";
 import * as DropdownMenu from "@radix-ui/react-dropdown-menu";
-import { Menu, X, ChevronDown } from "lucide-react";
+import { Menu, X, ChevronDown, Gift } from "lucide-react";
 import { useAccount } from "../contexts/AccountContext";
 import Brand from "./Brand";
 import { useLocale } from "../contexts/LocaleContext";
@@ -87,6 +87,10 @@ export default function Header({refreshed=false}:{refreshed?:boolean}) {
   );
   return (
     <header dir={locale === "ar" ? "rtl" : "ltr"} data-compact={compact} className="site-header header-winter sticky top-0 z-30 border-b backdrop-blur-md">
+      <p className="header-offer relative z-20">
+        <Gift size={14} aria-hidden="true" />
+        <span>{shell.christmasOffer}</span>
+      </p>
       <HeaderSnowOverlay />
       <div className="header-bar relative z-20 mx-auto flex max-w-screen-xl items-center justify-between gap-3 px-5 sm:px-8 lg:px-10">
         <div className="flex min-w-0 items-center gap-2 sm:gap-3">

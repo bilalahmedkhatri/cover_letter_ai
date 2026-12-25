@@ -12,6 +12,25 @@ header.site-header.header-winter {
   transition: height 220ms ease;
 }
 
+.site-header.header-winter .header-offer {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 25px;
+  margin: 0;
+  padding: 4px 16px;
+  border-bottom: 1px solid #e5d5b526;
+  background: #252a2f;
+  color: #f4e2c0;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.0;
+  letter-spacing: 0.02em;
+  text-align: center;
+}
+.site-header.header-winter .header-offer svg { width: 14px; height: 14px; flex-shrink: 0; }
+
 .site-header.header-winter[data-compact="true"] > .header-bar { height: 55px; }
 .site-header.header-winter .brand { color: #f8fafc; }
 .site-header.header-winter .header-mobile { background: #141a20; border-color: #39434e; }

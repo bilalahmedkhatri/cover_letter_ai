@@ -1,0 +1,13 @@
+{
+  "method": "Live browser DOM after waiting for the added article heading",
+  "finding": "The current deployed application still renders the source overlay as well as the newly persisted database content. Local overlay removal is prepared but has not been deployed.",
+  "rows": [
+    {"id":2,"h1":1,"addedHeadingCounts":[2,2,2],"overlayHeadingCount":3},
+    {"id":5,"h1":1,"addedHeadingCounts":[2],"overlayHeadingCount":1},
+    {"id":7,"h1":1,"addedHeadingCounts":[2],"overlayHeadingCount":1},
+    {"id":9,"h1":1,"addedHeadingCounts":[2],"overlayHeadingCount":1},
+    {"id":10,"h1":1,"addedHeadingCounts":[2],"overlayHeadingCount":1},
+    {"id":11,"h1":1,"addedHeadingCounts":[2],"overlayHeadingCount":1},
+    {"id":20,"h1":1,"addedHeadingCounts":[2],"overlayHeadingCount":1}
+  ]
+}

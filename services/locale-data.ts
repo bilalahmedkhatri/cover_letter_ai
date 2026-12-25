@@ -27,6 +27,15 @@ export function getLocaleData(locale: Locale) {
       pricing: pricingLabel[locale],
       blog: blogCopy[locale].label,
       footer: footerContext[locale],
+      christmasOffer: {
+        en: 'Christmas Offer — 40% Off',
+        es: 'Oferta de Navidad — 40% de descuento',
+        fr: 'Offre de Noël — 40 % de réduction',
+        ru: 'Рождественское предложение — скидка 40%',
+        nl: 'Kerstaanbieding — 40% korting',
+        pt: 'Oferta de Natal — 40% de desconto',
+        ar: 'عرض عيد الميلاد — خصم 40٪',
+      }[locale],
     },
   };
 }

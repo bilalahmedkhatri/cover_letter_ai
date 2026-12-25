@@ -1,3 +1,5 @@
+> **Database follow-up:** Blog additions have since been persisted in seven database records and their updated_at timestamps advanced. See [the current database update report](database-update-report.md). The source-only audit below is the historical initial implementation.
+
 # AILetterGen keyword implementation review
 
 Local changes only. No commit, push, deployment, database write, billing change or public feature release was performed. Workbook recommendations were treated as reference material subordinate to the user's preservation requirements.
