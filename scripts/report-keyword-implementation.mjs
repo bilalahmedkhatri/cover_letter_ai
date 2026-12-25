@@ -121,5 +121,8 @@ The CSV includes a separate rendered-wording and matching-note column. “Alread
 
 ${table(columns,rows)}
 `;
-fs.writeFileSync('docs/seo-keywords/implementation-report.md',report);
+const followup = fs.existsSync('docs/seo-keywords/database-update-report.md')
+  ? '> **Database follow-up:** Blog additions have since been persisted in seven database records and their updated_at timestamps advanced. See [the current database update report](database-update-report.md). The source-only audit below is the historical initial implementation.\n\n'
+  : '';
+fs.writeFileSync('docs/seo-keywords/implementation-report.md',followup+report);
 console.log(JSON.stringify({summary,protectedPages:checks.length,naturalVariantRows:rows.filter(row=>natural[row.ID]).length},null,2));

@@ -1,7 +1,5 @@
 import { notFound } from 'next/navigation';
 import PageArticle from '@/components/PageArticle';
-import SupportingCopy from '@/components/marketing/SupportingCopy';
-import { keywordExpansion } from '@/services/keywordExpansion';
 import { findBlogPost } from '@/services/blogContent.mjs';
 import { localizedPath, localeCodes, type Page } from '@/services/routing';
 import type { Locale } from '@/types';
@@ -60,9 +58,7 @@ export default async function BlogArticle({ params }: Props) {
       headerContent={<><BlogPostMetadata post={post} locale={locale} document={document} /><BlogCover post={post} priority /></>}
       tableOfContents={false}>
       <BlogContent document={document} schemaVersion={post.contentSchemaVersion} assets={assets}
-        mediaOrigins={config.mediaOrigins} styles={articleStyles} labels={copy}
-        minimumHeadingLevel={keywordExpansion[`/${locale}/blog/${post.slug}`] ? 2 : 1} />
-      <SupportingCopy path={`/${locale}/blog/${post.slug}`} variant="article"/>
+        mediaOrigins={config.mediaOrigins} styles={articleStyles} labels={copy} />
       <BlogByline post={post} />
     </PageArticle>
     </div>

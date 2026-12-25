@@ -1,0 +1,68 @@
+{
+  "verifiedAt": "2026-12-25T01:39:58.477Z",
+  "rows": [
+    {
+      "id": 2,
+      "locale": "ru",
+      "slug": "как-написать-сопроводительное-письмо-которое-заметят-практическое-ру",
+      "changed": true,
+      "before": "2026-12-17 04:03:28.899211+00",
+      "after": "2026-12-25 01:39:29.715073+00",
+      "verified": true
+    },
+    {
+      "id": 5,
+      "locale": "ru",
+      "slug": "как-написать-деловое-письмо-нейросетью-онлайн",
+      "changed": true,
+      "before": "2026-12-17 06:34:37.077365+00",
+      "after": "2026-12-25 01:39:29.715073+00",
+      "verified": true
+    },
+    {
+      "id": 7,
+      "locale": "ru",
+      "slug": "генератор-писем-ии-деловое-официальное-2027",
+      "changed": true,
+      "before": "2026-12-17 06:34:37.077365+00",
+      "after": "2026-12-25 01:39:29.715073+00",
+      "verified": true
+    },
+    {
+      "id": 9,
+      "locale": "en",
+      "slug": "cover-letter-examples-for-college-students-in-canada-5-samples",
+      "changed": true,
+      "before": "2026-12-17 06:34:37.077365+00",
+      "after": "2026-12-25 01:39:29.715073+00",
+      "verified": true
+    },
+    {
+      "id": 10,
+      "locale": "en",
+      "slug": "job-application-email-examples-in-canada-templates-and-tips",
+      "changed": true,
+      "before": "2026-12-17 06:34:37.077365+00",
+      "after": "2026-12-25 01:39:29.715073+00",
+      "verified": true
+    },
+    {
+      "id": 11,
+      "locale": "en",
+      "slug": "how-to-find-jobs-in-canada-a-practical-job-finder-guide",
+      "changed": true,
+      "before": "2026-12-17 06:34:37.077365+00",
+      "after": "2026-12-25 01:39:29.715073+00",
+      "verified": true
+    },
+    {
+      "id": 20,
+      "locale": "en",
+      "slug": "short-cover-letter-examples-and-editing-checklist-for-2026",
+      "changed": true,
+      "before": "2026-12-21 03:52:30.474705+00",
+      "after": "2026-12-25 01:39:29.715073+00",
+      "verified": true
+    }
+  ]
+}

@@ -20,9 +20,9 @@ const attachmentTypes = new Set(['application/pdf', 'text/plain', 'text/csv', 'a
 
 // Framework-neutral React renderer: all styling, language and media policy are
 // injected by the consumer. Only allowlisted attributes reach HTML elements.
-export function BlogContent({ document: input, schemaVersion, assets, mediaOrigins, styles, labels, minimumHeadingLevel = 1 }: {
+export function BlogContent({ document: input, schemaVersion, assets, mediaOrigins, styles, labels }: {
   document: unknown; schemaVersion: number; assets: BlogAsset[]; mediaOrigins: readonly string[];
-  styles: ContentStyle; labels: ContentLabels; minimumHeadingLevel?: 1 | 2;
+  styles: ContentStyle; labels: ContentLabels;
 }) {
   const document = validateDocument(input, schemaVersion);
   if (!document) return <p role="status">{labels.unsupported}</p>;
@@ -59,7 +59,7 @@ export function BlogContent({ document: input, schemaVersion, assets, mediaOrigi
       if (src) return <figure key={key} className={styles.figure}><video controls preload="metadata" aria-label={label(child?.text) || labels.video} className={styles.video}><source src={src} type={video!.mediaType} /></video></figure>;
       return <p key={key} className={styles.paragraph}>{children}</p>;
     }
-    if (node.type === 'heading') return createElement(`h${Math.max(minimumHeadingLevel, Number(attrs.level))}`, { key, id: headingId, className: styles.heading }, children);
+    if (node.type === 'heading') return createElement(`h${attrs.level}`, { key, id: headingId, className: styles.heading }, children);
     if (node.type === 'hardBreak') return <br key={key} />;
     if (node.type === 'horizontalRule') return <hr key={key} className={styles.rule} />;
     if (node.type === 'bulletList') return <ul key={key} className={styles.list} style={{ listStyleType: 'disc' }}>{children}</ul>;
