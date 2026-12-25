@@ -1,11 +1,10 @@
 'use client';
 import { useSelectedLayoutSegment, usePathname } from 'next/navigation';
 import Header from './Header';
-import Footer from './Footer';
 import CookieConsentBanner from './CookieConsentBanner';
 import BackToTopButton from './BackToTopButton';
 import './marketing/marketing-refresh.css';
-export default function SiteShell({children}:{children:React.ReactNode}) {
+export default function SiteShell({children, footer}:{children:React.ReactNode; footer:React.ReactNode}) {
   const segment = useSelectedLayoutSegment();
   const pathname = usePathname();
   const newHome = pathname === "/en" || pathname === "/en/";
@@ -16,7 +15,7 @@ export default function SiteShell({children}:{children:React.ReactNode}) {
   return <div className={`${dashboard ? 'min-h-screen' : 'flex min-h-dvh flex-col'} bg-background text-text-primary ${refreshed ? 'marketing-refresh' : ''} ${landingHome ? 'new-home-shell' : ''}`}>
     {!dashboard && <Header refreshed={refreshed}/>}
     {dashboard ? children : <div className="min-w-0 flex-1">{children}</div>}
-    {!dashboard && !landingHome && <Footer refreshed={refreshed}/>}
+    {!dashboard && footer}
     <CookieConsentBanner/>
     {!dashboard && !landingHome && <BackToTopButton/>}
   </div>;

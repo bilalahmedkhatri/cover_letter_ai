@@ -41,10 +41,10 @@ function getSnowflakeImage() {
 
 export default function HeaderSnowOverlay({
   intensity,
-  speed = 0.7,
+  speed = 0.6,
   iconSize = 10,
   rotationSpeed = 2.5,
-  accumulationRate = 1.2,
+  accumulationRate = 0.7,
   resetKey = 0,
 }: HeaderSnowOverlayProps) {
   const canvasRef = useRef<HTMLCanvasElement>(null);

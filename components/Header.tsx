@@ -97,7 +97,7 @@ export default function Header({refreshed=false}:{refreshed?:boolean}) {
         >
           <Brand />
         </Link>
-        {isBlogPage && <Link href={blogBase} prefetch={false} className="header-link shrink-0 whitespace-nowrap text-sm font-medium sm:text-base" aria-current="page"><span aria-hidden="true">/ </span>Blog</Link>}
+        {isBlogPage && <Link href={blogBase} prefetch={false} className="header-link shrink-0 whitespace-nowrap text-sm font-medium sm:text-base" aria-current="page"><span aria-hidden="true">/</span>&nbsp;Blog</Link>}
         </div>
         <nav
           aria-label={copy.menu}

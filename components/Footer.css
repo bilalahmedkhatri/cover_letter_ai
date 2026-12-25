@@ -1,6 +1,12 @@
 footer.winter-footer.winter-footer {
   position: relative;
   isolation: isolate;
+  width: 100%;
+  max-width: none;
+  display: block;
+  margin-top: 65px;
+  padding: 50px 60px 28px;
+  font-family: Arial, Helvetica, sans-serif;
   color-scheme: dark;
   --color-text-primary: 241 245 249;
   --color-text-secondary: 183 194 207;
@@ -10,6 +16,29 @@ footer.winter-footer.winter-footer {
   border-top: 1px solid #46515d;
   box-shadow: inset 0 1px 0 #ffffff0d;
 }
+
+footer.winter-footer.winter-footer .nl-footer-main {
+  display: grid;
+  grid-template-columns: 1.7fr 1fr 1.2fr 1fr;
+  gap: 38px;
+}
+footer.winter-footer.winter-footer .nl-footer-brand > p { font-size: 14px; line-height: 1.6; max-width: 290px; margin: 18px 0; }
+footer.winter-footer.winter-footer nav { display: flex; flex-direction: column; align-items: flex-start; }
+footer.winter-footer.winter-footer nav h2 { font-size: 12px; font-weight: 600; letter-spacing: 1px; text-transform: uppercase; margin: 0 0 7px; }
+footer.winter-footer.winter-footer nav a { font-size: 14px; line-height: 1.45; }
+footer.winter-footer.winter-footer .nl-footer-start { font-size: 13px; }
+footer.winter-footer.winter-footer .nl-footer-bottom {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 22px;
+  border-top: 1px solid #39434e;
+  margin-top: 37px;
+  padding-top: 25px;
+  font-size: 12px;
+}
+footer.winter-footer.winter-footer .nl-footer-bottom p { font-size: 12px; margin: 0; }
+footer.winter-footer.winter-footer .nl-footer-bottom a { font-size: 12px; white-space: nowrap; }
 
 footer.winter-footer.winter-footer > :not(canvas) { position: relative; z-index: 20; }
 footer.winter-footer.winter-footer .brand,
@@ -21,10 +50,11 @@ footer.winter-footer.winter-footer :is(.refresh-footer-bottom, .nl-footer-bottom
 }
 
 footer.winter-footer.winter-footer :is(nav, ul, .nl-footer-bottom) a {
+  position: relative;
   display: inline-flex;
   align-items: center;
-  min-height: 36px;
-  padding: 7px 10px;
+  min-height: 30px;
+  padding: 4px 10px;
   margin-inline-start: -10px;
   border: 1px solid transparent;
   border-radius: 9px;
@@ -35,16 +65,17 @@ footer.winter-footer.winter-footer :is(nav, ul, .nl-footer-bottom) a {
 
 footer.winter-footer.winter-footer :is(nav, ul, .nl-footer-bottom) a:is(:hover, :focus-visible) {
   color: #fff;
-  background: #ffffff12;
-  border-color: #536171;
+  background: transparent;
+  border-color: transparent;
   text-decoration: none;
 }
 
 footer.winter-footer.winter-footer :is(nav, ul, .nl-footer-bottom) a[aria-current] {
   color: #fff;
-  background: linear-gradient(145deg, #3b4754, #28323d);
-  border-color: #7f90a2;
-  box-shadow: inset 0 1px 0 #ffffff1a, 0 2px 5px #00000026;
+  background: transparent;
+  border-color: transparent;
+  box-shadow: none;
+  text-decoration: none;
 }
 
 footer.winter-footer.winter-footer .nl-footer-start {
@@ -61,8 +92,39 @@ footer.winter-footer.winter-footer .nl-footer-start {
 }
 
 footer.winter-footer.winter-footer .nl-footer-start:is(:hover, :focus-visible) { color: #101419; background: #fff; }
+footer.winter-footer.winter-footer :is(nav, ul, .nl-footer-bottom) a::after {
+  content: "";
+  position: absolute;
+  left: 10px;
+  right: 10px;
+  bottom: 1px;
+  height: 2px;
+  background: #b9cde3;
+  pointer-events: none;
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 240ms ease;
+}
+footer.winter-footer.winter-footer :is(nav, ul, .nl-footer-bottom) a:is(:hover, :focus-visible, [aria-current])::after { transform: scaleX(1); }
+footer.winter-footer.winter-footer nav { row-gap: 3px; }
+footer.winter-footer.winter-footer ul > li + li { margin-block-start: 3px; }
+footer.winter-footer.winter-footer :is(.nl-footer-main, .nl-footer-bottom, .refresh-footer-inner) { max-width: 1160px; margin-inline: auto; }
+footer.winter-footer.winter-footer .brand img { width: 27px; height: 27px; flex-shrink: 0; object-fit: contain; }
 footer.winter-footer.winter-footer a:focus-visible { outline: 2px solid #b9cde3; outline-offset: 3px; }
 
+@media (max-width: 1050px) {
+  footer.winter-footer.winter-footer { padding: 40px 36px 25px; }
+  footer.winter-footer.winter-footer .nl-footer-main { gap: 25px; grid-template-columns: 1.4fr 1fr 1fr 1fr; }
+}
+@media (max-width: 760px) {
+  footer.winter-footer.winter-footer { padding: 35px 22px 24px; }
+  footer.winter-footer.winter-footer .nl-footer-main { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 30px 16px; }
+  footer.winter-footer.winter-footer .nl-footer-brand { grid-column: 1 / -1; }
+  footer.winter-footer.winter-footer .nl-footer-bottom { align-items: flex-start; flex-wrap: wrap; gap: 18px; margin-top: 30px; }
+  footer.winter-footer.winter-footer .nl-footer-bottom > p { width: 100%; order: 3; }
+}
+
 @media (prefers-reduced-motion: reduce) {
-  footer.winter-footer.winter-footer a { transition: none; }
+  footer.winter-footer.winter-footer a,
+  footer.winter-footer.winter-footer a::after { transition: none; }
 }
