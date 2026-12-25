@@ -9,6 +9,7 @@ import { useRoutePath } from "../contexts/RouteContext";
 import { localizedPath } from "../services/routing";
 import { Button } from "./ui/button";
 import LanguageSelector from "./LanguageSelector";
+import HeaderSnowOverlay from "./HeaderSnowOverlay";
 
 export default function Header({refreshed=false}:{refreshed?:boolean}) {
   const { locale, t, shell } = useLocale();
@@ -69,8 +70,9 @@ export default function Header({refreshed=false}:{refreshed?:boolean}) {
     </>
   );
   return (
-    <header className="site-header sticky top-0 z-30 border-b border-border bg-header-bg/95 backdrop-blur-md">
-      <div className="mx-auto flex h-20 max-w-screen-xl items-center justify-between gap-3 px-5 sm:px-8 lg:px-10">
+    <header dir={locale === "ar" ? "rtl" : "ltr"} className="site-header sticky top-0 z-30 border-b border-border bg-header-bg/95 backdrop-blur-md">
+      <HeaderSnowOverlay />
+      <div className="relative z-20 mx-auto flex h-20 max-w-screen-xl items-center justify-between gap-3 px-5 sm:px-8 lg:px-10">
         <div className="flex min-w-0 items-center gap-2 sm:gap-3">
         <Link
           href={localizedPath(locale, "/")}
@@ -139,7 +141,7 @@ export default function Header({refreshed=false}:{refreshed?:boolean}) {
         <nav
           id="mobile-navigation"
           aria-label={copy.menu}
-          className="header-nav flex flex-col gap-5 border-t border-border bg-header-bg px-6 py-5 xl:hidden"
+          className="header-nav relative z-20 flex flex-col gap-5 border-t border-border bg-header-bg px-6 py-5 xl:hidden"
         >
           {links}
           {resourceLinks}
