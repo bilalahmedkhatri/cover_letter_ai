@@ -66,13 +66,21 @@ export function createAIHandler({research=false,identity,env=process.env,generat
         ...(output.qualityReview && !reviewSaved ? {qualityWarning:'Review details could not be saved. Keep this page open to inspect them.'} : {}),
         ...(!historySaved ? {historyWarning:'Your draft was generated but could not be saved to chat history. Copy or export it before leaving this page.'} : {})},{headers:{'Cache-Control':'no-store'}});
     } catch (error) {
+      let requestStatus=started?.state;
       if (started?.state==='created') {
-        try { await store.finishConversation(user,requestId,false,{text:error instanceof PaymentError ? error.message : 'Generation failed. Please try again.',sources:[]}); }
+        requestStatus='pending';
+        try {
+          // Upstream timeouts, disconnects and persistence failures can follow a
+          // successful provider call. Keep the existing hold for reconciliation.
+          if(error?.outcomeUncertain===true)console.warn('Generation completion uncertain; reservation retained',{requestId});
+          else if(await store.finishConversation(user,requestId,false,{text:error instanceof PaymentError ? error.message : 'Generation failed. Please try again.',sources:[]}))requestStatus='failed';
+        }
         catch { console.error('Chat failure status could not be saved',{requestId}); }
       }
-      return Response.json({error:error instanceof PaymentError ? error.message : started ? 'Unable to complete this request. Please try again.' : 'Unable to start or restore chat history. No AI request was sent.',
-        ...(started?.chat_id ? {conversationId:started.chat_id,requestStatus:started.state==='created'?'failed':started.state} : {})},
-        {status:error instanceof PaymentError ? error.status : 503,headers:{'Cache-Control':'no-store',...(error.status===429 && error.retryAfter ? {'Retry-After':String(error.retryAfter)} : {})}});
+      return Response.json({error:started?.state==='created' && requestStatus==='pending' ? 'Your request status could not be confirmed. Check chat history before trying again.' : error instanceof PaymentError ? error.message : started ? 'Unable to complete this request. Please try again.' : 'Unable to start or restore chat history. No AI request was sent.',
+        ...(started?.chat_id ? {conversationId:started.chat_id,requestStatus} : {}),
+        ...(requestStatus==='failed' && error instanceof PaymentError && error.retryable===true ? {retryable:true} : {})},
+        {status:error instanceof PaymentError ? error.status : 503,headers:{'Cache-Control':'no-store',...(error?.status===429 && error.retryAfter ? {'Retry-After':String(error.retryAfter)} : {})}});
     }
   };
 }

@@ -45,7 +45,12 @@ test('upstream authentication, validation, capacity and internal errors produce 
  }
 });
 test('connection failures and timeouts are distinguishable and never leak network details',async()=>{
- for(const [error,pattern] of [[new TypeError('private network secret'),/Cannot connect/],[new DOMException('secret','TimeoutError'),/took too long/]])await assert.rejects(generateWithModel({operation:'standard',input:writing},{env,fetchImpl:async()=>{throw error;}}),e=>e.status===503&&pattern.test(e.message)&&!e.message.includes('secret'));
+ for(const [error,pattern] of [[new TypeError('private network secret'),/Cannot confirm/],[new DOMException('secret','TimeoutError'),/took too long/]]){
+  let calls=0;
+  await assert.rejects(generateWithModel({operation:'standard',input:writing},{env,fetchImpl:async()=>{calls++;throw error;}}),
+   e=>e.status===503&&e.outcomeUncertain===true&&e.retryable===false&&pattern.test(e.message)&&/check chat history/i.test(e.message)&&!e.message.includes('secret'));
+  assert.equal(calls,1);
+ }
 });
 test('missing gateway configuration and unsafe remote HTTP URLs fail before network access',async()=>{
  for(const config of [{},{...env,AI_GATEWAY_QUERY_URL:'http://remote.example/query/'},{...env,AI_GATEWAY_QUERY_URL:'https://user:password@example.com/query/'}]){

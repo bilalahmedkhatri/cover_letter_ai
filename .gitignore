@@ -59,3 +59,4 @@ Desktop.ini
 !/tests/metered-api.test.mjs
 !/tests/test-server-modules.mjs
 !/tests/offline-network.mjs
+!/tests/gateway-reliability.test.mjs

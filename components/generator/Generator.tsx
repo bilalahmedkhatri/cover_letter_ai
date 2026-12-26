@@ -38,6 +38,8 @@ export default function Generator({ kind, compact = false, onKindChange }: { kin
   const chatId = search.get('chat');
   const fresh = search.get('new');
   const pending = useRef<{payload:string;id:string} | null>(null);
+  const submitting = useRef(false);
+  const formRef = useRef<HTMLFormElement>(null);
   const requestVersion = useRef(0);
   const [draftPath, setDraftPath] = useState<string | null>(null);
   const [openingDraft, startNavigation] = useTransition();
@@ -64,6 +66,7 @@ export default function Generator({ kind, compact = false, onKindChange }: { kin
   const [uploading, setUploading] = useState(false);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState('');
+  const [retryable, setRetryable] = useState(false);
   const [selectedTemplate, setSelectedTemplate] = useState<string | null>(null);
   const promptRef = useRef<HTMLTextAreaElement>(null);
   function applyTemplate(prompt: string) {
@@ -89,7 +92,8 @@ export default function Generator({ kind, compact = false, onKindChange }: { kin
     if (data?.profile) setUserData(p => ({ ...p, name: p.name || data.profile.name, skills: p.skills || data.profile.skills, experience: p.experience || data.profile.experience }));
   }, [data?.profile, setUserData]);
   async function generate(e: React.FormEvent) {
-    e.preventDefault(); const version = ++requestVersion.current; setBusy(true); setError(''); setDraftPath(null);
+    e.preventDefault(); if(submitting.current || openingDraft || uploading)return;
+    submitting.current=true; const version = ++requestVersion.current; setBusy(true); setError(''); setRetryable(false); setDraftPath(null);
     setIsLoading(true); setHistoryRevision(value=>value+1);
     try {
       const values = isResearch ? {url,programme:userData.courseName || '',questions:description,language:userData.language} : { kind, name: compact ? '' : userData.name, skills: compact ? '' : userData.skills, experience: compact ? '' : userData.experience, language: outputLanguage, tone: userData.tone, customInstruction: compact ? '' : userData.customInstruction, length, recipient: compact ? '' : recipient, description, resumeText, images: attachments.flatMap(a => a.image ? [a.image] : []), url };
@@ -101,7 +105,15 @@ export default function Generator({ kind, compact = false, onKindChange }: { kin
         body: payload,
       });
       const result = await response.json().catch(() => { throw new Error('The writing service returned an invalid response. Please try again.'); });
-      if (!response.ok) { if(result.requestStatus!=='pending') pending.current=null; throw new Error(result.error || 'Unable to create your draft.'); }
+      if (!response.ok) {
+        if(version===requestVersion.current){
+          // An unknown HTTP/transport failure may still have completed server-side.
+          // Retain the same request ID unless the server confirms failure.
+          if(['failed','missing','conflict'].includes(result.requestStatus)) pending.current=null;
+          setRetryable(result.requestStatus==='failed' && result.retryable===true && !response.headers.get('Retry-After'));
+        }
+        throw new Error(result.error || 'Unable to create your draft.');
+      }
       if (version === requestVersion.current) {
         setDrafts(previous => ({ ...previous, [kind]: { id: result.messageId || crypto.randomUUID(), chatId:result.conversationId, warning:result.historyWarning, qualityWarning:result.qualityWarning, qualityReview:result.qualityReview, text: result.text, title: result.title || flow.title, sources: result.sources || [], context: { ...userData, resume: null, opportunityUrl: url, workflowKind: kind } } }));
         pending.current=null;
@@ -110,7 +122,7 @@ export default function Generator({ kind, compact = false, onKindChange }: { kin
         startNavigation(() => router.push(path));
       }
     } catch (e) { if (version === requestVersion.current) setError(e instanceof Error ? e.message : 'Unable to create your draft.'); }
-    finally { setIsLoading(false); setHistoryRevision(value=>value+1); if (version === requestVersion.current) setBusy(false); }
+    finally { submitting.current=false; setIsLoading(false); setHistoryRevision(value=>value+1); if (version === requestVersion.current) setBusy(false); }
   }
   const setUrl = (value: string) => setUserData(p => ({ ...p, [(kind === 'university' || isResearch) ? 'universityUrl' : 'opportunityUrl']: value }));
   const addUrl = () => { setPendingUrl(url); setUrlError(''); setUrlOpen(true); };
@@ -121,7 +133,7 @@ export default function Generator({ kind, compact = false, onKindChange }: { kin
     email: 'Write an email to [recipient] about [purpose]. My name is [your name]. Include [your main points] and ask for [next step]. Sign it [your signature].',
   };
   return <div className="dashboard-generator mx-auto w-full min-w-0 max-w-3xl">
-    <form onSubmit={generate} aria-busy={busy || openingDraft}>
+    <form ref={formRef} onSubmit={generate} aria-busy={busy || openingDraft}>
       <fieldset disabled={busy || openingDraft} className="min-w-0 space-y-4">
         <div className="text-center">
           {compact && <h2 className="text-2xl font-semibold tracking-tight">{isResearch ? d('Explore Universities') : d('Write Confidently')}</h2>}
@@ -168,7 +180,7 @@ export default function Generator({ kind, compact = false, onKindChange }: { kin
     </section>}
     <Dialog open={selectedTemplate!==null} onOpenChange={open=>{if(!open)setSelectedTemplate(null);}}><DialogContent><DialogHeader><DialogTitle>{templateCopy.replace}</DialogTitle><DialogDescription>{templateCopy.warning}</DialogDescription></DialogHeader><div className="flex justify-end gap-2"><Button type="button" variant="outline" onClick={()=>setSelectedTemplate(null)}>{templateCopy.cancel}</Button><Button type="button" onClick={()=>{if(selectedTemplate)applyTemplate(selectedTemplate);}}>{templateCopy.use}</Button></div></DialogContent></Dialog>
     {draftPath && <p role="status" className="mt-4 text-sm text-text-secondary">{openingDraft ? d('Opening your draft…') : d('Your draft is ready.')} <Link href={draftPath} className="font-medium underline">{d('Open draft')}</Link></p>}
-    <Dialog open={!!error} onOpenChange={open => { if (!open) setError(''); }}><DialogContent><DialogHeader><DialogTitle>{d('Unable to generate')}</DialogTitle><DialogDescription>{error}</DialogDescription></DialogHeader><Button type="button" onClick={() => setError('')}>{d('Close')}</Button></DialogContent></Dialog>
+    <Dialog open={!!error} onOpenChange={open => { if (!open) {setError('');setRetryable(false);} }}><DialogContent><DialogHeader><DialogTitle>{d('Unable to generate')}</DialogTitle><DialogDescription>{error}</DialogDescription></DialogHeader><div className="flex justify-end gap-2"><Button type="button" variant={retryable?'outline':'default'} onClick={() => {setError('');setRetryable(false);}}>{d('Close')}</Button>{retryable && <Button type="button" disabled={busy || uploading || openingDraft} onClick={()=>{setError('');setRetryable(false);formRef.current?.requestSubmit();}}>{d('Retry')}</Button>}</div></DialogContent></Dialog>
     <Dialog open={urlOpen} onOpenChange={setUrlOpen}><DialogContent><DialogHeader><DialogTitle>{d('Add website URL')}</DialogTitle><DialogDescription>{d('Add a public job, programme or organisation link.')}{kind === 'cover-letter' && <> {d('For cover letters, this link is a reference only. Paste the relevant job requirements in your prompt; the linked page is not read.')}</>}</DialogDescription></DialogHeader>
       <Input aria-label={d('Website URL')} type="url" maxLength={2048} placeholder="https://…" value={pendingUrl} onChange={e => setPendingUrl(e.target.value)} />
       {urlError && <p role="alert" className="text-sm text-destructive">{urlError}</p>}
