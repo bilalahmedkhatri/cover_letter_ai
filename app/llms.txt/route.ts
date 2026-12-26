@@ -5,11 +5,11 @@ export function GET() {
   const names=(released:boolean)=>Object.entries(workflows).filter(([key])=>publicWorkflows.includes(key)===released).map(([,workflow])=>workflow.title).join(', ');
   return new Response(`# ailettergen
 
-> AI-assisted business letters, professional emails, university applications and university research.
+> AI-assisted cover letter drafting based on your resume and job description.
 
 ## Availability
 
-Currently public: ${names(true)}. ${names(false) ? `${names(false)} are in development and are not generally available.` : ''} Pricing describes planned packages; consult the pricing page for current availability.
+Currently public: ${names(true)}. ${names(false) ? `${names(false)} are in development and are not generally available.` : ''} Free accounts include up to five standard cover letter generations per week, resetting every Monday at 00:00 UTC. Pricing describes writing allowances; check your account for paid-plan availability.
 
 ## Public documentation
 

@@ -60,3 +60,4 @@ Desktop.ini
 !/tests/test-server-modules.mjs
 !/tests/offline-network.mjs
 !/tests/gateway-reliability.test.mjs
+!/tests/static-page-fixes.test.mjs

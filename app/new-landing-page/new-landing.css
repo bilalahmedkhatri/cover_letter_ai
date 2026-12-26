@@ -212,3 +212,6 @@
 /* Full-bleed review shell: keep content alignment in child sections. */
 .nl{padding:0;background:#edf0ee;min-height:100dvh}
 .nl-page{max-width:none;width:100%;margin:0;border:0;background:#edf0ee;min-height:100dvh}
+
+/* The free-allowance FAQ links to the localized pricing information. */
+.nl-faq-pricing-link { text-decoration: underline; text-underline-offset: 0.15em; }
